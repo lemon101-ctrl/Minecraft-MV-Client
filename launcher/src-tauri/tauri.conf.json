@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MV Client",
+  "version": "0.1.0",
+  "identifier": "io.github.mvclient.launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "MV Client",
+        "width": 1180,
+        "height": 720,
+        "minWidth": 960,
+        "minHeight": 600,
+        "center": true,
+        "decorations": true,
+        "backgroundColor": "#07090f"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": false,
+    "category": "Game",
+    "shortDescription": "MV Client - fast Minecraft launcher",
+    "longDescription": "MV Client launcher: plays every Minecraft: Java Edition version, with an optimised performance pack where available. Not an official Minecraft product.",
+    "copyright": "MV Client. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "appimage": { "bundleMediaFramework": false }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/lemon101-ctrl/Minecraft-MV-Client/releases/latest/download/latest.json"
+      ],
+      "pubkey": "UPDATER_PUBLIC_KEY_NOT_SET"
+    }
+  }
+}

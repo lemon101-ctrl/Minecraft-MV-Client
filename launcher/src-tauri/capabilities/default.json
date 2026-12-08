@@ -1,0 +1,24 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "opener:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://www.microsoft.com/link*" },
+        { "url": "https://microsoft.com/devicelogin*" },
+        { "url": "https://login.microsoft.com/device*" },
+        { "url": "https://github.com/lemon101-ctrl/Minecraft-MV-Client*" },
+        { "url": "https://lemon101-ctrl.github.io/Minecraft-MV-Client*" },
+        { "url": "https://modrinth.com/*" }
+      ]
+    },
+    "opener:allow-open-path",
+    "updater:default",
+    "process:allow-restart"
+  ]
+}
