@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MV Client</title>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="aurora a1"></div>
+      <div class="aurora a2"></div>
+      <svg class="skyline" id="skyline" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div id="app">
+      <aside class="rail">
+        <div class="rail-logo" title="MV Client">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mv-mark" /></svg>
+        </div>
+        <nav class="rail-nav">
+          <button class="nav-btn active" data-nav="play" data-i18n-title="nav.play">
+            <svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" /></svg>
+            <span data-i18n="nav.play"></span>
+          </button>
+          <button class="nav-btn" data-nav="performance" data-i18n-title="nav.performance">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
+            <span data-i18n="nav.performance"></span>
+          </button>
+          <button class="nav-btn" data-nav="settings" data-i18n-title="nav.settings">
+            <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M18.4 13a6.6 6.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L14 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L5.6 11a6.6 6.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L10 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" /></svg>
+            <span data-i18n="nav.settings"></span>
+          </button>
+          <button class="nav-btn" data-nav="about" data-i18n-title="nav.about">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 8v8h2v-8zm0-4v2h2V6z" /></svg>
+            <span data-i18n="nav.about"></span>
+          </button>
+        </nav>
+        <div class="rail-version" id="app-version"></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="update-banner hidden" id="update-banner">
+            <span id="update-text"></span>
+            <button class="btn small" id="update-btn" data-i18n="update.install"></button>
+          </div>
+          <div class="spacer"></div>
+          <div class="account" id="account">
+            <button class="account-chip" id="account-chip">
+              <canvas class="avatar" id="avatar" width="8" height="8"></canvas>
+              <span class="account-name" id="account-name"></span>
+              <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="account-menu hidden" id="account-menu"></div>
+          </div>
+        </header>
+
+        <!-- PLAY -->
+        <section class="view active" data-view="play">
+          <div class="hero">
+            <div class="hero-kicker"><span class="dot"></span><span id="hero-version-line"></span></div>
+            <h1 class="brand" aria-label="MV Client"><svg class="brand-mark" viewBox="10 18 44 28" aria-hidden="true"><defs><linearGradient id="brand-fg" gradientUnits="userSpaceOnUse" x1="10" y1="18" x2="54" y2="46"><stop offset="0" stop-color="#ffffff" /><stop offset=".45" stop-color="#c3a6ff" /><stop offset="1" stop-color="#3ee6a0" /></linearGradient></defs><g class="mv-pixels" fill="url(#brand-fg)" shape-rendering="crispEdges"></g></svg><span>CLIENT</span></h1>
+            <p class="tagline" data-i18n="home.tagline"></p>
+          </div>
+
+          <div class="launch-card glass">
+            <div class="launch-row">
+              <button class="version-picker" id="version-picker">
+                <span class="label" data-i18n="home.version"></span>
+                <span class="value" id="version-value">…</span>
+                <span class="badge" id="version-badge"></span>
+              </button>
+
+              <div class="mode">
+                <span class="label" data-i18n="home.mode"></span>
+                <div class="segmented" id="mode-switch">
+                  <button data-mode="mv" class="on"><span data-i18n="home.mode_mv"></span></button>
+                  <button data-mode="vanilla"><span data-i18n="home.mode_vanilla"></span></button>
+                  <i class="thumb"></i>
+                </div>
+              </div>
+
+              <button class="play-btn" id="play-btn">
+                <span class="play-label" id="play-label" data-i18n="home.play"></span>
+                <span class="play-fill" id="play-fill"></span>
+              </button>
+            </div>
+
+            <div class="launch-status" id="launch-status">
+              <div class="bar"><i id="bar-fill"></i></div>
+              <div class="status-line"><span id="status-text"></span><span id="status-count"></span></div>
+            </div>
+            <p class="hint hidden" id="mv-hint" data-i18n="home.mv_unavailable"></p>
+          </div>
+
+          <div class="feature-strip">
+            <div class="chip-stat glass"><b>Sodium</b><span data-i18n="mod.sodium"></span></div>
+            <div class="chip-stat glass"><b>Iris</b><span data-i18n="mod.iris"></span></div>
+            <div class="chip-stat glass"><b>Java</b><span data-i18n="perf.jvm"></span></div>
+          </div>
+
+          <div class="console glass hidden" id="console"><pre id="console-text"></pre></div>
+          <button class="link-btn" id="console-toggle" data-i18n="console.show"></button>
+        </section>
+
+        <!-- PERFORMANCE -->
+        <section class="view" data-view="performance">
+          <h2 class="view-title" data-i18n="perf.title"></h2>
+          <p class="view-sub" data-i18n="perf.subtitle"></p>
+          <h3 class="group-title" data-i18n="perf.core"></h3>
+          <div class="mod-grid" id="mods-core"></div>
+          <h3 class="group-title" data-i18n="perf.optional"></h3>
+          <div class="mod-grid" id="mods-optional"></div>
+          <p class="footnote" data-i18n="perf.jvm"></p>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" data-view="settings">
+          <h2 class="view-title" data-i18n="settings.title"></h2>
+          <div class="settings glass">
+            <label class="row">
+              <span class="row-label" data-i18n="settings.language"></span>
+              <select id="set-language"></select>
+            </label>
+            <div class="row">
+              <span class="row-label"><span data-i18n="settings.memory"></span><small id="memory-hint"></small></span>
+              <div class="range">
+                <input type="range" id="set-memory" min="1024" max="16384" step="256" />
+                <output id="memory-out"></output>
+              </div>
+            </div>
+            <label class="row">
+              <span class="row-label"><span data-i18n="settings.java"></span><small data-i18n="settings.java_hint"></small></span>
+              <input type="text" id="set-java" spellcheck="false" />
+            </label>
+            <label class="row">
+              <span class="row-label" data-i18n="settings.jvm"></span>
+              <input type="text" id="set-jvm" spellcheck="false" placeholder="-Dexample=true" />
+            </label>
+            <label class="row toggle-row">
+              <span class="row-label"><span data-i18n="settings.hide"></span><small data-i18n="settings.hide_hint"></small></span>
+              <input type="checkbox" class="switch" id="set-hide" />
+            </label>
+            <label class="row toggle-row">
+              <span class="row-label" data-i18n="settings.snapshots"></span>
+              <input type="checkbox" class="switch" id="set-snapshots" />
+            </label>
+            <label class="row toggle-row">
+              <span class="row-label" data-i18n="settings.old"></span>
+              <input type="checkbox" class="switch" id="set-old" />
+            </label>
+            <div class="row">
+              <span class="row-label" id="data-dir"></span>
+              <button class="btn" id="open-folder" data-i18n="settings.folder"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="view" data-view="about">
+          <h2 class="view-title" data-i18n="about.title"></h2>
+          <p class="view-sub" data-i18n="about.text"></p>
+          <div class="about-grid">
+            <div class="glass about-card">
+              <div class="about-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4z" /></svg>
+              </div>
+              <h3 data-i18n="about.privacy_title"></h3>
+              <p data-i18n="about.privacy"></p>
+            </div>
+            <div class="glass about-card">
+              <div class="about-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg></div>
+              <h3 data-i18n="perf.title"></h3>
+              <p data-i18n="about.credits"></p>
+            </div>
+          </div>
+          <p class="disclaimer" data-i18n="about.disclaimer"></p>
+        </section>
+      </main>
+    </div>
+
+    <!-- Versions modal -->
+    <div class="modal hidden" id="versions-modal">
+      <div class="modal-card glass">
+        <div class="modal-head">
+          <h3 data-i18n="versions.title"></h3>
+          <button class="icon-btn" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <input type="search" id="version-search" data-i18n-placeholder="versions.search" />
+        <div class="filters" id="version-filters">
+          <button data-filter="release" class="on" data-i18n="versions.releases"></button>
+          <button data-filter="snapshot" data-i18n="versions.snapshots"></button>
+          <button data-filter="old" data-i18n="versions.old"></button>
+        </div>
+        <div class="version-list" id="version-list"></div>
+      </div>
+    </div>
+
+    <!-- Login modal -->
+    <div class="modal hidden" id="login-modal">
+      <div class="modal-card glass login-card">
+        <div class="modal-head">
+          <h3 data-i18n="account.signin_title"></h3>
+          <button class="icon-btn" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <p data-i18n="account.signin_steps"></p>
+        <div class="device-code" id="device-code">— — — —</div>
+        <div class="login-actions">
+          <button class="btn primary" id="login-open" data-i18n="account.open_page"></button>
+          <button class="btn" id="login-copy" data-i18n="account.copy"></button>
+        </div>
+        <div class="waiting"><span class="spinner"></span><span data-i18n="account.waiting"></span></div>
+        <p class="fine" data-i18n="account.privacy"></p>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="mv-fg" gradientUnits="userSpaceOnUse" x1="10" y1="18" x2="54" y2="46">
+          <stop offset="0" stop-color="#c3a6ff" /><stop offset=".5" stop-color="#8f7dff" /><stop offset="1" stop-color="#3ee6a0" />
+        </linearGradient>
+        <symbol id="mv-mark" viewBox="0 0 64 64">
+          <g fill="url(#mv-fg)" shape-rendering="crispEdges" class="mv-pixels"></g>
+        </symbol>
+      </defs>
+    </svg>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
