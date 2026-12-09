@@ -2,7 +2,8 @@ name: Launcher release
 
 # Builds the launcher for Windows, macOS (Apple Silicon + Intel) and Linux,
 # and the in-game MV mod (mod/) that the launcher installs in MV mode.
-# - Push a tag like v0.1.0 to publish a GitHub Release with the installers.
+# - Push a tag like v0.1.0, or create a release with a new tag on GitHub's
+#   "Draft a new release" page, to publish a GitHub Release with the installers.
 # - Run it by hand (Actions tab -> "Launcher release" -> Run workflow) to only
 #   build and download the files from the run page.
 #
@@ -240,7 +241,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "MV Client $GITHUB_REF_NAME" \
-            --notes-file notes.md
+          # The release may already exist when it was created from GitHub's
+          # "Draft a new release" page: then fill it in instead of creating it.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+              --title "MV Client $GITHUB_REF_NAME" --notes-file notes.md --draft=false --latest
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "MV Client $GITHUB_REF_NAME" \
+              --notes-file notes.md
+          fi
