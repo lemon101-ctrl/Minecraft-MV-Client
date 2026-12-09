@@ -202,7 +202,23 @@ function selectedAccount(): Account | undefined {
   return accounts.accounts.find((a) => a.uuid === accounts.selected);
 }
 
+/** Official launcher mode: the official Minecraft Launcher signs in and starts the game. */
+function officialMode(): boolean {
+  return !info.login_configured || settings.launch_mode !== "direct";
+}
+
 function renderAccount() {
+  if (officialMode()) {
+    $("account-name").textContent = t("official.account");
+    paintAvatar($("avatar") as HTMLCanvasElement, "guest");
+    const menu = $("account-menu");
+    menu.innerHTML = "";
+    const row = document.createElement("div");
+    row.className = "menu-item menu-info";
+    row.textContent = t("official.account_info");
+    menu.appendChild(row);
+    return;
+  }
   const a = selectedAccount();
   $("account-name").textContent = a ? a.name : t("account.signin");
   paintAvatar($("avatar") as HTMLCanvasElement, a?.uuid ?? "guest");
@@ -280,8 +296,32 @@ function onProgress(p: Progress) {
   $("play-fill").style.width = `${pct}%`;
 }
 
+async function playOfficial() {
+  if (!settings.official_notice_seen) {
+    openModal("official-modal");
+    $("official-ok").onclick = () => {
+      settings.official_notice_seen = true;
+      save();
+      closeModal("official-modal");
+      playOfficial();
+    };
+    return;
+  }
+  setPlayState("preparing");
+  try {
+    const r = await call<LaunchInfo>("launch_official", { version: selectedVersion });
+    setPlayState("idle");
+    toast(t("official.opened"));
+    if (r.skipped_mods.length) toast(t("mods.skipped", { list: r.skipped_mods.join(", ") }));
+  } catch (e) {
+    setPlayState("idle");
+    toast(errorText(e), true);
+  }
+}
+
 async function play() {
   if (state !== "idle") return;
+  if (officialMode()) return playOfficial();
   if (!selectedAccount()) {
     toast(t("err.LOGIN_REQUIRED"));
     startLogin();
@@ -369,6 +409,8 @@ function renderSettings() {
   ($("set-java") as HTMLInputElement).value = settings.java_path;
   ($("set-jvm") as HTMLInputElement).value = settings.jvm_args;
   ($("set-hide") as HTMLInputElement).checked = settings.hide_on_launch;
+  $("mode-row").classList.toggle("hidden", !info.login_configured);
+  ($("set-official") as HTMLInputElement).checked = settings.launch_mode !== "direct";
   ($("set-snapshots") as HTMLInputElement).checked = settings.show_snapshots;
   ($("set-old") as HTMLInputElement).checked = settings.show_old;
   $("data-dir").textContent = info.data_dir;
@@ -395,6 +437,11 @@ function bindSettings() {
   ($("set-java") as HTMLInputElement).onchange = (e) => { settings.java_path = (e.target as HTMLInputElement).value; save(); };
   ($("set-jvm") as HTMLInputElement).onchange = (e) => { settings.jvm_args = (e.target as HTMLInputElement).value; save(); };
   ($("set-hide") as HTMLInputElement).onchange = (e) => { settings.hide_on_launch = (e.target as HTMLInputElement).checked; save(); };
+  ($("set-official") as HTMLInputElement).onchange = (e) => {
+    settings.launch_mode = (e.target as HTMLInputElement).checked ? "official" : "direct";
+    save();
+    renderAccount();
+  };
   ($("set-snapshots") as HTMLInputElement).onchange = (e) => { settings.show_snapshots = (e.target as HTMLInputElement).checked; save(); syncFilters(); };
   ($("set-old") as HTMLInputElement).onchange = (e) => { settings.show_old = (e.target as HTMLInputElement).checked; save(); syncFilters(); };
   $("open-folder").onclick = () => openPath(info.data_dir);

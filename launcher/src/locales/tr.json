@@ -95,5 +95,18 @@
  "game.crash": "Oyun bir hatayla kapandı (kod {c}). Ayrıntılar için günlüğü aç.",
  "game.started": "Oyun başladı! İyi eğlenceler.",
  "mods.skipped": "Bu sürüm için henüz mevcut değil: {list}",
- "mod.mv-client": "Oyun içi HUD, MV menüsü (sağ Shift), mini harita, benchmark, tek tıkla gölgelendiriciler ve sunucu profilleri. Şimdilik Minecraft 1.21.11 için."
+ "mod.mv-client": "Oyun içi HUD, MV menüsü (sağ Shift), mini harita, benchmark, tek tıkla gölgelendiriciler ve sunucu profilleri. Şimdilik Minecraft 1.21.11 için.",
+ "official.title": "Resmi başlatıcı üzerinden oyna",
+ "official.body": "MV Client her şeyi burada hazırlar: sürüm, Fabric, performans modları, MV modu ve bellek ayarların. Ardından resmi Minecraft Launcher'ı \"MV Client\" kurulumu seçili olarak açar: orada OYNA'ya bas. Giriş ve çok oyunculu mod, resmi başlatıcıdaki Microsoft hesabını kullanır.",
+ "official.backup": "MV resmi başlatıcıya \"MV Client\" adlı tek bir kurulum ekler ve diğerlerine dokunmaz. Orijinal dosyanın bir kopyası launcher_profiles.json.mv-backup olarak saklanır.",
+ "official.continue": "Anladım, devam et",
+ "official.need": "Resmi Minecraft Launcher'ın kurulu olması ve Minecraft: Java Edition'a sahip bir hesapla giriş yapılmış olması gerekir.",
+ "official.account": "Resmi başlatıcı",
+ "official.account_info": "Resmi Minecraft Launcher'da Microsoft hesabınla giriş yaparsın. MV Client oyunu hazırlar ve senin için açar.",
+ "official.opened": "Resmi başlatıcı açıldı: \"MV Client\" üzerinde OYNA'ya bas.",
+ "stage.official": "Resmi başlatıcı açılıyor",
+ "err.OFFICIAL_LAUNCHER_MISSING": "Resmi Minecraft Launcher bulunamadı. minecraft.net'ten kur, bir kez aç ve tekrar dene.",
+ "err.OFFICIAL_LAUNCHER_OPEN": "Resmi başlatıcı zaten açık. Kapat ve yeniden Oyna'ya bas.",
+ "settings.official": "Resmi başlatıcı üzerinden başlat",
+ "settings.official_hint": "Resmi Minecraft Launcher giriş yapar ve oyunu başlatır."
 }

@@ -23,6 +23,11 @@ pub struct Settings {
     pub dynamic_fps: bool,
     /// Hide the launcher while the game runs (saves memory on weak PCs)
     pub hide_on_launch: bool,
+    /// "official": MV prepares everything and the official Minecraft Launcher signs in
+    /// and starts the game. "direct": MV signs in and starts the game itself.
+    pub launch_mode: String,
+    /// The player has read the notice about the official launcher mode.
+    pub official_notice_seen: bool,
 }
 
 impl Default for Settings {
@@ -39,6 +44,8 @@ impl Default for Settings {
             shaders: true,
             dynamic_fps: true,
             hide_on_launch: true,
+            launch_mode: "official".into(),
+            official_notice_seen: false,
         }
     }
 }

@@ -53,14 +53,22 @@ The launcher installs it in MV mode on Minecraft 1.21.11. Other versions will fo
 - All texts in the same 13 languages.
 - The mod makes no network requests except the shader downloads you ask for.
 
-### Phase 3: Microsoft sign-in
+### Phase 3: signing in and starting the game
 
-- Sign-in uses Microsoft's device-code flow: the launcher never sees the password.
-  The login is kept in the system's secure credential store (Windows Credential
-  Manager, macOS Keychain, Secret Service on Linux).
-- The code is ready. To switch it on, the project needs its own Azure application ID
-  approved by Mojang (see `docs/microsoft-login.md`). Until then the Sign in button
-  explains that sign-in is not configured yet.
+- **Official launcher mode (default):** MV prepares the version, Fabric, the
+  performance pack, the MV mod and the memory settings, adds an "MV Client"
+  installation to the official Minecraft Launcher and opens it with that installation
+  selected. The player presses Play there: sign-in and multiplayer use their Microsoft
+  account in the official launcher. Other installations are left alone and the original
+  `launcher_profiles.json` is kept as `launcher_profiles.json.mv-backup`.
+  Works with the Windows installer and Microsoft Store versions of the official
+  launcher, the macOS app and the Linux package or Flatpak.
+- **Direct sign-in (optional):** Microsoft's device-code flow, where the launcher never
+  sees the password and keeps the login in the system's secure credential store. It
+  turns on only with an Azure application ID approved by Mojang
+  (see `docs/microsoft-login.md`); then a setting lets the player choose.
+- Release builds behave like an app: no browser menu or reload shortcuts, and technical
+  error details go to the log panel.
 
 ### Privacy
 
@@ -80,7 +88,9 @@ e build automatiche delle release.
 Minecraft con editor, zoom e altre mod, minimappa e waypoint, benchmark con grafico
 FPS, preset shader con un clic, profili per server, pagina Prestazioni. 13 lingue.
 
-**Fase 3:** accesso Microsoft pronto nel codice. Per attivarlo serve un ID
+**Fase 3:** MV prepara tutto e apre il launcher ufficiale di Minecraft con
+l'installazione "MV Client" già selezionata: si preme Gioca lì, con il proprio
+account Microsoft. L'accesso diretto dentro MV si può attivare in futuro con un ID
 applicazione Azure approvato da Mojang (`docs/microsoft-login.md`).
 
 **Privacy:** nessuna raccolta di dati in launcher, mod e sito.

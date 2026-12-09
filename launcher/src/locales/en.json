@@ -95,5 +95,18 @@
  "game.crash": "The game closed with an error (code {c}). Open the log for details.",
  "game.started": "Game started! Have fun.",
  "mods.skipped": "Not available yet for this version: {list}",
- "mod.mv-client": "In-game HUD, MV menu (Right Shift), minimap, benchmark, shader presets and server profiles. For Minecraft 1.21.11 for now."
+ "mod.mv-client": "In-game HUD, MV menu (Right Shift), minimap, benchmark, shader presets and server profiles. For Minecraft 1.21.11 for now.",
+ "official.title": "Play through the official launcher",
+ "official.body": "MV Client prepares everything here: version, Fabric, performance mods, the MV mod and your memory settings. Then it opens the official Minecraft Launcher with the \"MV Client\" installation already selected: press PLAY there. Sign-in and multiplayer use your Microsoft account in the official launcher.",
+ "official.backup": "MV adds one installation called \"MV Client\" to the official launcher and leaves your other installations alone. A copy of the original file is kept as launcher_profiles.json.mv-backup.",
+ "official.continue": "Got it, continue",
+ "official.need": "You need the official Minecraft Launcher installed and signed in with an account that owns Minecraft: Java Edition.",
+ "official.account": "Official launcher",
+ "official.account_info": "You sign in with your Microsoft account in the official Minecraft Launcher. MV Client prepares the game and opens it for you.",
+ "official.opened": "Official launcher opened: press PLAY on \"MV Client\".",
+ "stage.official": "Opening the official launcher",
+ "err.OFFICIAL_LAUNCHER_MISSING": "The official Minecraft Launcher was not found. Install it from minecraft.net, open it once, then try again.",
+ "err.OFFICIAL_LAUNCHER_OPEN": "The official launcher is already open. Close it, then press Play again.",
+ "settings.official": "Start through the official launcher",
+ "settings.official_hint": "The official Minecraft Launcher signs you in and starts the game."
 }

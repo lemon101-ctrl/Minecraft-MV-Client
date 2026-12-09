@@ -4,6 +4,7 @@ mod launch;
 mod mods;
 mod mojang;
 mod net;
+mod official;
 mod paths;
 mod settings;
 
@@ -254,6 +255,20 @@ async fn do_launch(app: &AppHandle, state: &AppState, version: &str) -> anyhow::
     Ok(LaunchInfo { mv: prepared.mv, skipped_mods: prepared.skipped_mods })
 }
 
+/// Official launcher mode: prepare everything, then open the official Minecraft
+/// Launcher with the "MV Client" installation selected.
+#[tauri::command]
+async fn launch_official(app: AppHandle, state: State<'_, AppState>, version: String) -> Res<official::Opened> {
+    let paths = state.paths.clone();
+    let settings = Settings::load(&paths);
+    let s = support(&state).await.unwrap_or_default();
+    let emitter = app.clone();
+    let report: launch::Reporter = Arc::new(move |p| {
+        let _ = emitter.emit("progress", p);
+    });
+    official::prepare_and_open(&paths, &s, &version, &settings, report).await.map_err(err)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -275,7 +290,8 @@ pub fn run() {
             select_account,
             remove_account,
             login_start,
-            launch
+            launch,
+            launch_official
         ])
         .run(tauri::generate_context!())
         .expect("error while running MV Client launcher");

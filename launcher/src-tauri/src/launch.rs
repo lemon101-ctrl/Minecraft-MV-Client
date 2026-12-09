@@ -11,7 +11,7 @@ use crate::java;
 use anyhow::{anyhow, Result};
 use serde::Serialize;
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 #[derive(Serialize, Clone, Debug)]
@@ -38,7 +38,7 @@ pub struct Prepared {
 
 /// Performance-oriented JVM flags for the client (G1 tuned for short pauses,
 /// which means fewer stutters on any PC).
-fn tuned_jvm_flags(memory_mb: u32) -> Vec<String> {
+pub fn tuned_jvm_flags(memory_mb: u32) -> Vec<String> {
     let mut f = vec![
         format!("-Xmx{memory_mb}M"),
         format!("-Xms{}M", memory_mb.min(1024)),
@@ -88,6 +88,24 @@ fn resolve_args(args: &[Arg], features: &Features, vars: &HashMap<&'static str, 
     out
 }
 
+/// Installs the MV pack (performance mods, MV mod) in `game_dir/mods`.
+/// Returns the mods that are not available for this version yet.
+pub async fn install_pack(version: &str, game_dir: &Path, settings: &Settings, report: &Reporter) -> Result<Vec<String>> {
+    report(Progress { stage: "mods", done: 0, total: 1 });
+    let mods_dir = game_dir.join("mods");
+    let s = settings.clone();
+    let enabled = move |key: &str| match key {
+        "shaders" => s.shaders,
+        "dynamic_fps" => s.dynamic_fps,
+        _ => true,
+    };
+    let disabled = mods::disabled_in_game(game_dir);
+    let plan = mods::plan(version, &mods_dir, &enabled, &disabled).await?;
+    net::download_all(plan.downloads, stage(report, "mods")).await?;
+    mods::cleanup(&mods_dir, &plan.keep)?;
+    Ok(plan.skipped)
+}
+
 #[allow(clippy::too_many_arguments)]
 pub async fn prepare(
     paths: &Paths,
@@ -135,22 +153,7 @@ pub async fn prepare(
     let legacy_assets = mojang::materialize_legacy_assets(paths, &assets, &game_dir)?;
 
     // MV performance pack.
-    let mut skipped_mods = vec![];
-    if mv {
-        report(Progress { stage: "mods", done: 0, total: 1 });
-        let mods_dir = game_dir.join("mods");
-        let s = settings.clone();
-        let enabled = move |key: &str| match key {
-            "shaders" => s.shaders,
-            "dynamic_fps" => s.dynamic_fps,
-            _ => true,
-        };
-        let disabled = mods::disabled_in_game(&game_dir);
-        let plan = mods::plan(version, &mods_dir, &enabled, &disabled).await?;
-        net::download_all(plan.downloads, stage(&report, "mods")).await?;
-        mods::cleanup(&mods_dir, &plan.keep)?;
-        skipped_mods = plan.skipped;
-    }
+    let skipped_mods = if mv { install_pack(version, &game_dir, settings, &report).await? } else { vec![] };
 
     // Java.
     let java = if !settings.java_path.trim().is_empty() {

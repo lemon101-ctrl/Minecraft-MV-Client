@@ -95,5 +95,18 @@
  "game.crash": "게임이 오류로 종료되었습니다 (코드 {c}). 자세한 내용은 로그를 확인하세요.",
  "game.started": "게임이 시작되었습니다! 즐거운 시간 되세요.",
  "mods.skipped": "이 버전에서 아직 사용할 수 없음: {list}",
- "mod.mv-client": "게임 내 HUD, MV 메뉴(오른쪽 Shift), 미니맵, 벤치마크, 원클릭 셰이더, 서버별 프로필. 지금은 Minecraft 1.21.11 전용이에요."
+ "mod.mv-client": "게임 내 HUD, MV 메뉴(오른쪽 Shift), 미니맵, 벤치마크, 원클릭 셰이더, 서버별 프로필. 지금은 Minecraft 1.21.11 전용이에요.",
+ "official.title": "공식 런처로 플레이",
+ "official.body": "MV Client가 여기서 모든 것을 준비해요: 버전, Fabric, 성능 모드, MV 모드, 메모리 설정. 그런 다음 \"MV Client\" 설치가 선택된 상태로 공식 Minecraft 런처를 열어요. 거기서 플레이를 누르세요. 로그인과 멀티플레이는 공식 런처의 Microsoft 계정을 사용해요.",
+ "official.backup": "MV는 공식 런처에 \"MV Client\"라는 설치 하나만 추가하고 다른 설치는 건드리지 않아요. 원래 파일의 사본은 launcher_profiles.json.mv-backup으로 저장돼요.",
+ "official.continue": "알겠어요, 계속",
+ "official.need": "공식 Minecraft 런처가 설치되어 있고, Minecraft: Java Edition을 가진 계정으로 로그인되어 있어야 해요.",
+ "official.account": "공식 런처",
+ "official.account_info": "공식 Minecraft 런처에서 Microsoft 계정으로 로그인해요. MV Client가 게임을 준비하고 런처를 열어 줘요.",
+ "official.opened": "공식 런처를 열었어요: \"MV Client\"에서 플레이를 누르세요.",
+ "stage.official": "공식 런처를 여는 중",
+ "err.OFFICIAL_LAUNCHER_MISSING": "공식 Minecraft 런처를 찾을 수 없어요. minecraft.net에서 설치하고 한 번 연 다음 다시 시도하세요.",
+ "err.OFFICIAL_LAUNCHER_OPEN": "공식 런처가 이미 열려 있어요. 닫은 뒤 다시 플레이를 누르세요.",
+ "settings.official": "공식 런처로 시작",
+ "settings.official_hint": "공식 Minecraft 런처가 로그인하고 게임을 시작해요."
 }

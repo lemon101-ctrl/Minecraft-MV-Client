@@ -95,5 +95,18 @@
  "game.crash": "游戏异常退出（代码 {c}）。请打开日志查看详情。",
  "game.started": "游戏已启动！玩得开心。",
  "mods.skipped": "此版本暂不可用：{list}",
- "mod.mv-client": "游戏内 HUD、MV 菜单（右 Shift）、小地图、性能测试、一键光影和服务器配置方案。目前支持 Minecraft 1.21.11。"
+ "mod.mv-client": "游戏内 HUD、MV 菜单（右 Shift）、小地图、性能测试、一键光影和服务器配置方案。目前支持 Minecraft 1.21.11。",
+ "official.title": "通过官方启动器游玩",
+ "official.body": "MV Client 会在这里准备好一切：版本、Fabric、性能模组、MV 模组以及你的内存设置。然后打开官方 Minecraft 启动器，并已选好“MV Client”安装配置：在那里点击“开始游戏”即可。登录和多人游戏使用你在官方启动器中的 Microsoft 账户。",
+ "official.backup": "MV 只会在官方启动器中添加一个名为“MV Client”的安装配置，不会改动其他配置。原始文件会备份为 launcher_profiles.json.mv-backup。",
+ "official.continue": "知道了，继续",
+ "official.need": "需要已安装官方 Minecraft 启动器，并用拥有 Minecraft: Java Edition 的账户登录。",
+ "official.account": "官方启动器",
+ "official.account_info": "你在官方 Minecraft 启动器中用 Microsoft 账户登录。MV Client 负责准备游戏并为你打开启动器。",
+ "official.opened": "官方启动器已打开：在“MV Client”上点击“开始游戏”。",
+ "stage.official": "正在打开官方启动器",
+ "err.OFFICIAL_LAUNCHER_MISSING": "未找到官方 Minecraft 启动器。请从 minecraft.net 安装，打开一次后再试。",
+ "err.OFFICIAL_LAUNCHER_OPEN": "官方启动器已经打开。请关闭它，然后再次点击“开始游戏”。",
+ "settings.official": "通过官方启动器启动",
+ "settings.official_hint": "由官方 Minecraft 启动器登录并启动游戏。"
 }

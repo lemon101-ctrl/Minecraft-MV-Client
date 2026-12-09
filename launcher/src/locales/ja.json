@@ -95,5 +95,18 @@
  "game.crash": "ゲームがエラーで終了しました（コード {c}）。詳細はログを確認してください。",
  "game.started": "ゲームを起動しました！楽しんでください。",
  "mods.skipped": "このバージョンではまだ利用できません：{list}",
- "mod.mv-client": "ゲーム内 HUD、MV メニュー（右 Shift）、ミニマップ、ベンチマーク、ワンクリックシェーダー、サーバー別プロファイル。現在は Minecraft 1.21.11 対応。"
+ "mod.mv-client": "ゲーム内 HUD、MV メニュー（右 Shift）、ミニマップ、ベンチマーク、ワンクリックシェーダー、サーバー別プロファイル。現在は Minecraft 1.21.11 対応。",
+ "official.title": "公式ランチャーでプレイ",
+ "official.body": "MV Client がここですべてを準備します：バージョン、Fabric、パフォーマンス Mod、MV Mod、メモリ設定。その後、「MV Client」起動構成を選んだ状態で公式 Minecraft Launcher を開きます。そこで「プレイ」を押してください。ログインとマルチプレイは公式ランチャーの Microsoft アカウントを使います。",
+ "official.backup": "MV は公式ランチャーに「MV Client」という起動構成を 1 つだけ追加し、ほかの構成には触れません。元のファイルは launcher_profiles.json.mv-backup として保存されます。",
+ "official.continue": "わかりました、続ける",
+ "official.need": "公式 Minecraft Launcher がインストールされ、Minecraft: Java Edition を持つアカウントでログインしている必要があります。",
+ "official.account": "公式ランチャー",
+ "official.account_info": "公式 Minecraft Launcher で Microsoft アカウントにログインします。MV Client がゲームを準備してランチャーを開きます。",
+ "official.opened": "公式ランチャーを開きました：「MV Client」で「プレイ」を押してください。",
+ "stage.official": "公式ランチャーを開いています",
+ "err.OFFICIAL_LAUNCHER_MISSING": "公式 Minecraft Launcher が見つかりません。minecraft.net からインストールし、一度開いてからもう一度お試しください。",
+ "err.OFFICIAL_LAUNCHER_OPEN": "公式ランチャーがすでに開いています。閉じてから、もう一度「プレイ」を押してください。",
+ "settings.official": "公式ランチャーで起動",
+ "settings.official_hint": "公式 Minecraft Launcher がログインしてゲームを起動します。"
 }

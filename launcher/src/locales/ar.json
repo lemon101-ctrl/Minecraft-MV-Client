@@ -95,5 +95,18 @@
  "game.crash": "أُغلقت اللعبة بخطأ (الرمز {c}). افتح السجل للتفاصيل.",
  "game.started": "بدأت اللعبة! استمتع.",
  "mods.skipped": "غير متوفرة بعد لهذا الإصدار: {list}",
- "mod.mv-client": "واجهة داخل اللعبة، قائمة MV (مفتاح Shift الأيمن)، خريطة مصغّرة، قياس الأداء، مظلّلات بنقرة واحدة وملفات للخوادم. حاليًا لـ Minecraft 1.21.11."
+ "mod.mv-client": "واجهة داخل اللعبة، قائمة MV (مفتاح Shift الأيمن)، خريطة مصغّرة، قياس الأداء، مظلّلات بنقرة واحدة وملفات للخوادم. حاليًا لـ Minecraft 1.21.11.",
+ "official.title": "العب عبر المشغّل الرسمي",
+ "official.body": "يجهّز MV Client كل شيء هنا: الإصدار وFabric وتعديلات الأداء وتعديل MV وإعدادات الذاكرة. ثم يفتح مشغّل Minecraft الرسمي مع تثبيت \"MV Client\" محددًا مسبقًا: اضغط \"العب\" هناك. يستخدم تسجيل الدخول واللعب الجماعي حساب Microsoft الخاص بك في المشغّل الرسمي.",
+ "official.backup": "يضيف MV تثبيتًا واحدًا باسم \"MV Client\" إلى المشغّل الرسمي ولا يغيّر التثبيتات الأخرى. تُحفَظ نسخة من الملف الأصلي باسم launcher_profiles.json.mv-backup.",
+ "official.continue": "فهمت، متابعة",
+ "official.need": "تحتاج إلى مشغّل Minecraft الرسمي مثبّتًا ومسجَّل الدخول بحساب يملك Minecraft: Java Edition.",
+ "official.account": "المشغّل الرسمي",
+ "official.account_info": "تسجّل الدخول بحساب Microsoft في مشغّل Minecraft الرسمي. يجهّز MV Client اللعبة ويفتحه لك.",
+ "official.opened": "تم فتح المشغّل الرسمي: اضغط \"العب\" على \"MV Client\".",
+ "stage.official": "جارٍ فتح المشغّل الرسمي",
+ "err.OFFICIAL_LAUNCHER_MISSING": "لم يُعثر على مشغّل Minecraft الرسمي. ثبّته من minecraft.net وافتحه مرة واحدة ثم حاول مجددًا.",
+ "err.OFFICIAL_LAUNCHER_OPEN": "المشغّل الرسمي مفتوح بالفعل. أغلقه ثم اضغط \"العب\" مرة أخرى.",
+ "settings.official": "التشغيل عبر المشغّل الرسمي",
+ "settings.official_hint": "يسجّل مشغّل Minecraft الرسمي دخولك ويشغّل اللعبة."
 }

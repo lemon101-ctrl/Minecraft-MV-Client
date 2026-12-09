@@ -12,6 +12,8 @@ export interface Settings {
   shaders: boolean;
   dynamic_fps: boolean;
   hide_on_launch: boolean;
+  launch_mode: "official" | "direct" | string;
+  official_notice_seen: boolean;
 }
 export interface AppInfo {
   version: string;
@@ -55,6 +57,7 @@ const emit = (ev: string, p: unknown) => (mockListeners[ev] ?? []).forEach((h) =
 let mockSettings: Settings = {
   language: "auto", memory_mb: 4096, java_path: "", jvm_args: "", version: "", mv_mode: true,
   show_snapshots: false, show_old: false, shaders: true, dynamic_fps: true, hide_on_launch: true,
+  launch_mode: "official", official_notice_seen: false,
 };
 let mockAccounts: AccountStore = { accounts: [{ uuid: "5b1f0c2e9a7d4e7a8c1d2b3a4f5e6d7c", name: "Steve_MV" }], selected: "5b1f0c2e9a7d4e7a8c1d2b3a4f5e6d7c" };
 const mockVersions = (): VersionList => {
@@ -73,7 +76,7 @@ async function mock<T>(cmd: string, args?: Record<string, unknown>): Promise<T> 
   await new Promise((r) => setTimeout(r, 120));
   switch (cmd) {
     case "app_info":
-      return { version: "0.1.0", os: "preview", arch: "x86_64", total_memory_mb: 8192, recommended_memory_mb: 2560, data_dir: "~/MVClient", login_configured: true } as T;
+      return { version: "0.1.0", os: "preview", arch: "x86_64", total_memory_mb: 8192, recommended_memory_mb: 2560, data_dir: "~/MVClient", login_configured: false } as T;
     case "get_settings": return { ...mockSettings } as T;
     case "save_settings": mockSettings = args!.settings as Settings; return undefined as T;
     case "list_versions": return mockVersions() as T;
@@ -87,6 +90,13 @@ async function mock<T>(cmd: string, args?: Record<string, unknown>): Promise<T> 
         emit("login-done", { ok: true, account: { uuid: "aa11bb22cc33dd44ee55ff6677889900", name: "Alex_MV" } });
       }, 4000);
       return { user_code: "MV7K-Q2PX", verification_uri: "https://www.microsoft.com/link", expires_in: 900, interval: 5 } as T;
+    case "launch_official": {
+      for (const [stage, total] of [["version", 1], ["mods", 7], ["official", 1]] as [string, number][]) {
+        emit("progress", { stage, done: total, total });
+        await new Promise((r) => setTimeout(r, 300));
+      }
+      return { mv: true, skipped_mods: [] } as T;
+    }
     case "launch": {
       const stages: [string, number][] = [["version", 1], ["libraries", 64], ["assets", 380], ["mods", 7], ["java", 120]];
       for (const [stage, total] of stages) {

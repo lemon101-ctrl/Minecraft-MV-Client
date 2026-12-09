@@ -95,5 +95,18 @@
  "game.crash": "El juego se cerró con un error (código {c}). Abre el registro para ver detalles.",
  "game.started": "¡Juego iniciado! Diviértete.",
  "mods.skipped": "Aún no disponibles para esta versión: {list}",
- "mod.mv-client": "HUD en el juego, menú MV (Shift derecho), minimapa, benchmark, shaders en un clic y perfiles por servidor. Por ahora en Minecraft 1.21.11."
+ "mod.mv-client": "HUD en el juego, menú MV (Shift derecho), minimapa, benchmark, shaders en un clic y perfiles por servidor. Por ahora en Minecraft 1.21.11.",
+ "official.title": "Juega a través del launcher oficial",
+ "official.body": "MV Client lo prepara todo aquí: versión, Fabric, mods de rendimiento, el mod MV y tus ajustes de memoria. Después abre el launcher oficial de Minecraft con la instalación \"MV Client\" ya seleccionada: pulsa JUGAR allí. El inicio de sesión y el multijugador usan tu cuenta Microsoft en el launcher oficial.",
+ "official.backup": "MV añade al launcher oficial una sola instalación llamada \"MV Client\" y no toca las demás. Se guarda una copia del archivo original como launcher_profiles.json.mv-backup.",
+ "official.continue": "Entendido, continuar",
+ "official.need": "Necesitas el launcher oficial de Minecraft instalado y con la sesión iniciada con una cuenta que tenga Minecraft: Java Edition.",
+ "official.account": "Launcher oficial",
+ "official.account_info": "Inicias sesión con tu cuenta Microsoft en el launcher oficial de Minecraft. MV Client prepara el juego y lo abre por ti.",
+ "official.opened": "Launcher oficial abierto: pulsa JUGAR en \"MV Client\".",
+ "stage.official": "Abriendo el launcher oficial",
+ "err.OFFICIAL_LAUNCHER_MISSING": "No se encontró el launcher oficial de Minecraft. Instálalo desde minecraft.net, ábrelo una vez y vuelve a intentarlo.",
+ "err.OFFICIAL_LAUNCHER_OPEN": "El launcher oficial ya está abierto. Ciérralo y pulsa Jugar otra vez.",
+ "settings.official": "Iniciar con el launcher oficial",
+ "settings.official_hint": "El launcher oficial de Minecraft inicia tu sesión y abre el juego."
 }

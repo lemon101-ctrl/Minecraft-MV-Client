@@ -138,6 +138,10 @@
               <span class="row-label" data-i18n="settings.jvm"></span>
               <input type="text" id="set-jvm" spellcheck="false" placeholder="-Dexample=true" />
             </label>
+            <label class="row toggle-row hidden" id="mode-row">
+              <span class="row-label"><span data-i18n="settings.official"></span><small data-i18n="settings.official_hint"></small></span>
+              <input type="checkbox" class="switch" id="set-official" />
+            </label>
             <label class="row toggle-row">
               <span class="row-label"><span data-i18n="settings.hide"></span><small data-i18n="settings.hide_hint"></small></span>
               <input type="checkbox" class="switch" id="set-hide" />
@@ -212,6 +216,22 @@
         </div>
         <div class="waiting"><span class="spinner"></span><span data-i18n="account.waiting"></span></div>
         <p class="fine" data-i18n="account.privacy"></p>
+      </div>
+    </div>
+
+    <!-- Official launcher notice (shown once) -->
+    <div class="modal hidden" id="official-modal">
+      <div class="modal-card glass login-card">
+        <div class="modal-head">
+          <h3 data-i18n="official.title"></h3>
+          <button class="icon-btn" data-close aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <p data-i18n="official.body"></p>
+        <p data-i18n="official.backup"></p>
+        <div class="login-actions">
+          <button class="btn primary" id="official-ok" data-i18n="official.continue"></button>
+        </div>
+        <p class="fine" data-i18n="official.need"></p>
       </div>
     </div>
 

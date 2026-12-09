@@ -95,5 +95,18 @@
  "game.crash": "Das Spiel wurde mit einem Fehler beendet (Code {c}). Öffne das Log für Details.",
  "game.started": "Spiel gestartet! Viel Spaß.",
  "mods.skipped": "Für diese Version noch nicht verfügbar: {list}",
- "mod.mv-client": "HUD im Spiel, MV-Menü (rechte Umschalttaste), Minimap, Benchmark, Shader-Voreinstellungen und Serverprofile. Vorerst für Minecraft 1.21.11."
+ "mod.mv-client": "HUD im Spiel, MV-Menü (rechte Umschalttaste), Minimap, Benchmark, Shader-Voreinstellungen und Serverprofile. Vorerst für Minecraft 1.21.11.",
+ "official.title": "Über den offiziellen Launcher spielen",
+ "official.body": "MV Client bereitet hier alles vor: Version, Fabric, Performance-Mods, die MV-Mod und deine Speichereinstellungen. Dann öffnet es den offiziellen Minecraft Launcher mit der bereits ausgewählten Installation „MV Client“: Drücke dort SPIELEN. Anmeldung und Mehrspieler nutzen dein Microsoft-Konto im offiziellen Launcher.",
+ "official.backup": "MV fügt dem offiziellen Launcher eine einzige Installation namens „MV Client“ hinzu und lässt die anderen unverändert. Eine Kopie der Originaldatei wird als launcher_profiles.json.mv-backup aufbewahrt.",
+ "official.continue": "Verstanden, weiter",
+ "official.need": "Du brauchst den offiziellen Minecraft Launcher, installiert und angemeldet mit einem Konto, das Minecraft: Java Edition besitzt.",
+ "official.account": "Offizieller Launcher",
+ "official.account_info": "Du meldest dich mit deinem Microsoft-Konto im offiziellen Minecraft Launcher an. MV Client bereitet das Spiel vor und öffnet ihn für dich.",
+ "official.opened": "Offizieller Launcher geöffnet: Drücke SPIELEN bei „MV Client“.",
+ "stage.official": "Offizieller Launcher wird geöffnet",
+ "err.OFFICIAL_LAUNCHER_MISSING": "Der offizielle Minecraft Launcher wurde nicht gefunden. Installiere ihn von minecraft.net, öffne ihn einmal und versuche es erneut.",
+ "err.OFFICIAL_LAUNCHER_OPEN": "Der offizielle Launcher ist bereits geöffnet. Schließe ihn und drücke erneut auf Spielen.",
+ "settings.official": "Über den offiziellen Launcher starten",
+ "settings.official_hint": "Der offizielle Minecraft Launcher meldet dich an und startet das Spiel."
 }

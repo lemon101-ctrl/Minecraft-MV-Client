@@ -95,5 +95,18 @@
  "game.crash": "Le jeu s'est fermé avec une erreur (code {c}). Ouvrez le journal pour les détails.",
  "game.started": "Jeu lancé ! Amusez-vous bien.",
  "mods.skipped": "Pas encore disponibles pour cette version : {list}",
- "mod.mv-client": "HUD en jeu, menu MV (Maj droite), minicarte, benchmark, shaders en un clic et profils par serveur. Pour l'instant sur Minecraft 1.21.11."
+ "mod.mv-client": "HUD en jeu, menu MV (Maj droite), minicarte, benchmark, shaders en un clic et profils par serveur. Pour l'instant sur Minecraft 1.21.11.",
+ "official.title": "Jouer via le launcher officiel",
+ "official.body": "MV Client prépare tout ici : version, Fabric, mods de performance, le mod MV et vos réglages de mémoire. Puis il ouvre le launcher officiel de Minecraft avec l'installation « MV Client » déjà sélectionnée : appuyez sur JOUER. La connexion et le multijoueur utilisent votre compte Microsoft dans le launcher officiel.",
+ "official.backup": "MV ajoute au launcher officiel une seule installation nommée « MV Client » et ne touche pas aux autres. Une copie du fichier d'origine est gardée sous le nom launcher_profiles.json.mv-backup.",
+ "official.continue": "Compris, continuer",
+ "official.need": "Il faut le launcher officiel de Minecraft installé et connecté avec un compte qui possède Minecraft: Java Edition.",
+ "official.account": "Launcher officiel",
+ "official.account_info": "Vous vous connectez avec votre compte Microsoft dans le launcher officiel de Minecraft. MV Client prépare le jeu et l'ouvre pour vous.",
+ "official.opened": "Launcher officiel ouvert : appuyez sur JOUER sur « MV Client ».",
+ "stage.official": "Ouverture du launcher officiel",
+ "err.OFFICIAL_LAUNCHER_MISSING": "Le launcher officiel de Minecraft est introuvable. Installez-le depuis minecraft.net, ouvrez-le une fois, puis réessayez.",
+ "err.OFFICIAL_LAUNCHER_OPEN": "Le launcher officiel est déjà ouvert. Fermez-le, puis appuyez de nouveau sur Jouer.",
+ "settings.official": "Démarrer via le launcher officiel",
+ "settings.official_hint": "Le launcher officiel de Minecraft vous connecte et lance le jeu."
 }
