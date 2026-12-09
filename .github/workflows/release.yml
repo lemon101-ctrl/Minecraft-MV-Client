@@ -1,0 +1,181 @@
+name: Launcher release
+
+# Builds the launcher for Windows, macOS (Apple Silicon + Intel) and Linux.
+# - Push a tag like v0.1.0 to publish a GitHub Release with the installers.
+# - Run it by hand (Actions tab -> "Launcher release" -> Run workflow) to only
+#   build and download the files from the run page.
+#
+# Optional repository settings (Settings -> Secrets and variables -> Actions):
+#   secret   MV_AZURE_CLIENT_ID          Microsoft sign-in (docs/microsoft-login.md)
+#   secret   TAURI_SIGNING_PRIVATE_KEY   enables auto-update (docs/auto-update.md)
+#   secret   TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+#   variable TAURI_UPDATER_PUBKEY        public half of the signing key
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - name: macOS-AppleSilicon
+            os: macos-latest
+            target: aarch64-apple-darwin
+          - name: macOS-Intel
+            os: macos-latest
+            target: x86_64-apple-darwin
+          - name: Linux
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      MV_AZURE_CLIENT_ID: ${{ secrets.MV_AZURE_CLIENT_ID }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev libdbus-1-dev
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: launcher/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: launcher/src-tauri -> target
+
+      - name: Install frontend packages
+        working-directory: launcher
+        run: npm ci
+
+      - name: Auto-update setup
+        id: updater
+        run: |
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ] && [ -n "$UPDATER_PUBKEY" ]; then
+            node -e '
+              const fs = require("fs");
+              fs.writeFileSync("launcher/src-tauri/tauri.release.json", JSON.stringify({
+                bundle: { createUpdaterArtifacts: true },
+                plugins: { updater: { pubkey: process.env.UPDATER_PUBKEY } }
+              }));'
+            echo "args=--config src-tauri/tauri.release.json" >> "$GITHUB_OUTPUT"
+            echo "Auto-update: ON"
+          else
+            unset TAURI_SIGNING_PRIVATE_KEY
+            echo "args=" >> "$GITHUB_OUTPUT"
+            echo "Auto-update: OFF (no signing key configured)"
+          fi
+
+      - name: Build
+        working-directory: launcher
+        run: |
+          if [ -z "${{ steps.updater.outputs.args }}" ]; then unset TAURI_SIGNING_PRIVATE_KEY; fi
+          npx tauri build --target ${{ matrix.target }} ${{ steps.updater.outputs.args }}
+
+      - name: Collect files with stable names
+        run: |
+          set -e
+          B="launcher/src-tauri/target/${{ matrix.target }}/release/bundle"
+          mkdir -p out
+          V=$(node -p 'require("./launcher/src-tauri/tauri.conf.json").version')
+          case "${{ matrix.name }}" in
+            Windows)
+              cp "$B"/nsis/*-setup.exe out/MV-Client-Windows-x64-Setup.exe
+              if ls "$B"/nsis/*-setup.exe.sig >/dev/null 2>&1; then
+                cp "$B"/nsis/*-setup.exe.sig out/MV-Client-Windows-x64-Setup.exe.sig
+                echo "windows-x86_64 MV-Client-Windows-x64-Setup.exe" > out/updater-windows.txt
+              fi ;;
+            macOS-AppleSilicon|macOS-Intel)
+              cp "$B"/dmg/*.dmg "out/MV-Client-${{ matrix.name }}.dmg"
+              ARCH=$([ "${{ matrix.name }}" = "macOS-Intel" ] && echo x86_64 || echo aarch64)
+              if ls "$B"/macos/*.app.tar.gz.sig >/dev/null 2>&1; then
+                cp "$B"/macos/*.app.tar.gz "out/MV-Client-${{ matrix.name }}.app.tar.gz"
+                cp "$B"/macos/*.app.tar.gz.sig "out/MV-Client-${{ matrix.name }}.app.tar.gz.sig"
+                echo "darwin-$ARCH MV-Client-${{ matrix.name }}.app.tar.gz" > "out/updater-${{ matrix.name }}.txt"
+              fi ;;
+            Linux)
+              cp "$B"/appimage/*.AppImage out/MV-Client-Linux-x86_64.AppImage
+              cp "$B"/deb/*.deb out/MV-Client-Linux-amd64.deb
+              if ls "$B"/appimage/*.AppImage.sig >/dev/null 2>&1; then
+                cp "$B"/appimage/*.AppImage.sig out/MV-Client-Linux-x86_64.AppImage.sig
+                echo "linux-x86_64 MV-Client-Linux-x86_64.AppImage" > out/updater-linux.txt
+              fi ;;
+          esac
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/*
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Write latest.json (only when auto-update is on)
+        run: |
+          node - <<'JS'
+          const fs = require("fs");
+          const files = fs.readdirSync("dist").filter(f => f.startsWith("updater-"));
+          if (!files.length) { console.log("No signatures: skipping latest.json"); process.exit(0); }
+          const repo = process.env.GITHUB_REPOSITORY;
+          const tag = process.env.GITHUB_REF_NAME;
+          const platforms = {};
+          for (const f of files) {
+            const [platform, asset] = fs.readFileSync("dist/" + f, "utf8").trim().split(" ");
+            platforms[platform] = {
+              signature: fs.readFileSync("dist/" + asset + ".sig", "utf8").trim(),
+              url: `https://github.com/${repo}/releases/download/${tag}/${asset}`
+            };
+          }
+          fs.writeFileSync("dist/latest.json", JSON.stringify({
+            version: tag.replace(/^v/, ""),
+            notes: `MV Client ${tag}`,
+            pub_date: new Date().toISOString(),
+            platforms
+          }, null, 2));
+          console.log(Object.keys(platforms));
+          JS
+          rm -f dist/updater-*.txt
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "MV Client $GITHUB_REF_NAME" \
+            --notes "Download MV Client from the website or pick your file below. Not an official Minecraft product."
