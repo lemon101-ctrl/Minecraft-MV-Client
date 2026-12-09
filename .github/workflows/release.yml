@@ -82,9 +82,10 @@ jobs:
           if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ] && [ -n "$UPDATER_PUBKEY" ]; then
             node -e '
               const fs = require("fs");
+              const pubkey = process.env.UPDATER_PUBKEY.replace(/^\uFEFF/, "").replace(/\s+/g, "");
               fs.writeFileSync("launcher/src-tauri/tauri.release.json", JSON.stringify({
                 bundle: { createUpdaterArtifacts: true },
-                plugins: { updater: { pubkey: process.env.UPDATER_PUBKEY } }
+                plugins: { updater: { pubkey } }
               }));'
             echo "args=--config src-tauri/tauri.release.json" >> "$GITHUB_OUTPUT"
             echo "Auto-update: ON"
@@ -97,7 +98,13 @@ jobs:
       - name: Build
         working-directory: launcher
         run: |
-          if [ -z "${{ steps.updater.outputs.args }}" ]; then unset TAURI_SIGNING_PRIVATE_KEY; fi
+          if [ -z "${{ steps.updater.outputs.args }}" ]; then
+            unset TAURI_SIGNING_PRIVATE_KEY
+          else
+            # Keys saved from Windows can carry a byte-order mark or line breaks: drop them.
+            TAURI_SIGNING_PRIVATE_KEY=$(node -e 'process.stdout.write(process.env.TAURI_SIGNING_PRIVATE_KEY.replace(/^\uFEFF/, "").replace(/\s+/g, ""))')
+            export TAURI_SIGNING_PRIVATE_KEY
+          fi
           npx tauri build --target ${{ matrix.target }} ${{ steps.updater.outputs.args }}
 
       - name: Collect files with stable names
