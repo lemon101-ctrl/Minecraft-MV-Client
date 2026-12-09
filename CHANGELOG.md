@@ -4,7 +4,7 @@ All notable changes to MV Client. Versions follow the launcher version
 (`launcher/src-tauri/tauri.conf.json`). The section of a version is used as the
 text of its GitHub Release.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-09
 
 First release. It contains the three development phases.
 
