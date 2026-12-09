@@ -28,6 +28,11 @@ public final class PerfMods {
 		new Mod("ferritecore", "ferrite-core", "FerriteCore"),
 		new Mod("entityculling", "entityculling", "EntityCulling"),
 		new Mod("immediatelyfast", "immediatelyfast", "ImmediatelyFast"),
+		new Mod("moreculling", "moreculling", "More Culling"),
+		new Mod("badoptimizations", "badoptimizations", "BadOptimizations"),
+		new Mod("c2me", "c2me-fabric", "C2ME"),
+		new Mod("krypton", "krypton", "Krypton"),
+		new Mod("clumps", "clumps", "Clumps"),
 		new Mod("iris", "iris", "Iris Shaders"),
 		new Mod("dynamic_fps", "dynamic-fps", "Dynamic FPS")
 	);

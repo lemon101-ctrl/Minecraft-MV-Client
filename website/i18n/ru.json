@@ -19,7 +19,7 @@
  "feat.title": "Чем MV отличается",
  "feat.sub": "Без маркетинговых уловок: вот что MV Client делает уже сейчас.",
  "feat.sodium.t": "Движок рендеринга Sodium",
- "feat.sodium.d": "В режиме MV игра использует Sodium — движок с открытым кодом, заменяющий рендер Minecraft и известный большим приростом FPS, а также Lithium, EntityCulling, ImmediatelyFast и FerriteCore.",
+ "feat.sodium.d": "В режиме MV игра использует Sodium — движок с открытым кодом, заменяющий рендер Minecraft и известный большим приростом FPS, а также Lithium, EntityCulling, ImmediatelyFast, FerriteCore, More Culling, BadOptimizations, C2ME, Krypton и Clumps.",
  "feat.versions.t": "Любая версия",
  "feat.versions.d": "От последнего релиза до старых Alpha и Beta. У каждой версии видно, доступен ли полный пакет MV, только производительность или ванилла.",
  "feat.java.t": "Java включена и настроена",
@@ -91,6 +91,6 @@
  "faq.q6": "Это официально?",
  "faq.a6": "Нет. MV Client — независимый проект, не связанный с Mojang или Microsoft.",
  "foot.disclaimer": "НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ПРОДУКТОМ MINECRAFT. НЕ ОДОБРЕН MOJANG ИЛИ MICROSOFT И НЕ СВЯЗАН С НИМИ.",
- "foot.credits": "Моды производительности от их авторов: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, Iris, Dynamic FPS и Fabric. Шейдерпаки от их авторов: MakeUp и Complementary.",
+ "foot.credits": "Моды производительности от их авторов: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, More Culling, BadOptimizations, C2ME, Krypton, Clumps, Iris, Dynamic FPS и Fabric. Шейдерпаки от их авторов: MakeUp и Complementary.",
  "foot.source": "Исходный код на GitHub"
 }

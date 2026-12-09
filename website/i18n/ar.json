@@ -19,7 +19,7 @@
  "feat.title": "ما الذي يميز MV",
  "feat.sub": "بلا حيل تسويقية: هذا بالضبط ما يفعله MV Client اليوم.",
  "feat.sodium.t": "محرك الرسوم Sodium",
- "feat.sodium.d": "في وضع MV تستخدم اللعبة Sodium، المحرك مفتوح المصدر الذي يستبدل محرك Minecraft والمعروف بزيادات كبيرة في FPS، إلى جانب Lithium وEntityCulling وImmediatelyFast وFerriteCore.",
+ "feat.sodium.d": "في وضع MV تستخدم اللعبة Sodium، المحرك مفتوح المصدر الذي يستبدل محرك Minecraft والمعروف بزيادات كبيرة في FPS، إلى جانب Lithium وEntityCulling وImmediatelyFast وFerriteCore وMore Culling وBadOptimizations وC2ME وKrypton وClumps.",
  "feat.versions.t": "كل الإصدارات",
  "feat.versions.d": "من أحدث إصدار إلى إصدارات Alpha وBeta القديمة. يوضح كل إصدار ما إذا كانت حزمة MV الكاملة أو الأداء فقط أو فانيلا متاحة.",
  "feat.java.t": "Java مضمّن ومحسّن",
@@ -91,6 +91,6 @@
  "faq.q6": "هل هو رسمي؟",
  "faq.a6": "لا. MV Client مشروع مستقل لا علاقة له بـ Mojang أو Microsoft.",
  "foot.disclaimer": "ليس منتجًا رسميًا من MINECRAFT. غير معتمد من MOJANG أو MICROSOFT وغير مرتبط بهما.",
- "foot.credits": "تعديلات الأداء لأصحابها: Sodium وLithium وFerriteCore وEntityCulling وImmediatelyFast وIris وDynamic FPS وFabric. حزم المظلّلات لأصحابها: MakeUp وComplementary.",
+ "foot.credits": "تعديلات الأداء لأصحابها: Sodium وLithium وFerriteCore وEntityCulling وImmediatelyFast وMore Culling وBadOptimizations وC2ME وKrypton وClumps وIris وDynamic FPS وFabric. حزم المظلّلات لأصحابها: MakeUp وComplementary.",
  "foot.source": "الشيفرة المصدرية على GitHub"
 }

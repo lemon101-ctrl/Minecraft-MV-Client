@@ -7,6 +7,7 @@ import io.github.mvclient.T;
 import io.github.mvclient.feature.Benchmark;
 import io.github.mvclient.feature.FrameStats;
 import io.github.mvclient.feature.PerfMods;
+import io.github.mvclient.feature.VideoPresets;
 import io.github.mvclient.feature.Profiles;
 import io.github.mvclient.feature.Shaders;
 import io.github.mvclient.feature.Waypoints;
@@ -540,6 +541,18 @@ public final class MenuScreen extends Screen {
 		g.drawString(font, T.t("perf.now"), x + 8, y + 6, Theme.MUTED, false);
 		g.drawString(font, now, x + w - 8 - font.width(now), y + 6, Theme.EMERALD, false);
 		y += 26;
+		y = section(g, x, y, w, T.t("section.video"));
+		{
+			var desc = font.split(Component.literal(T.t("perf.weak.desc")), w - 50);
+			int rh = 20 + desc.size() * 10;
+			boolean hov = ui.hover(x, y, w, rh), on = VideoPresets.weakPc();
+			Theme.panel(g, x, y, w, rh, hov ? Theme.CARD_HOVER : Theme.CARD, on ? Theme.EMERALD : 0);
+			g.drawString(font, T.t("perf.weak"), x + 8, y + 6, Theme.TEXT, false);
+			for (int i = 0; i < desc.size(); i++) g.drawString(font, desc.get(i), x + 8, y + 17 + i * 10, Theme.MUTED, false);
+			Theme.toggle(g, x + w - 28, y + rh / 2 - 4, animate("perf.weak", on), hov);
+			ui.on(x, y, w, rh, () -> VideoPresets.setWeakPc(minecraft, !VideoPresets.weakPc()));
+			y += rh + 8;
+		}
 		y = section(g, x, y, w, T.t("section.perf_mods"));
 		boolean changed = false;
 		for (PerfMods.Mod m : PerfMods.MODS) {

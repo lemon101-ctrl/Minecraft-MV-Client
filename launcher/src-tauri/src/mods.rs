@@ -25,6 +25,11 @@ pub struct PackMod {
 /// - ferrite-core: lower memory use
 /// - entityculling: skips rendering entities you cannot see
 /// - immediatelyfast: faster HUD, text and entity rendering
+/// - moreculling: skips block faces you cannot see
+/// - badoptimizations: small CPU savings in vanilla code
+/// - c2me-fabric: chunk loading on several cores
+/// - krypton: faster networking stack
+/// - clumps: merges XP orbs
 /// - fabric-api: shared library several mods need
 pub const PACK: &[PackMod] = &[
     PackMod { slug: "fabric-api", optional: None },
@@ -33,6 +38,11 @@ pub const PACK: &[PackMod] = &[
     PackMod { slug: "ferrite-core", optional: None },
     PackMod { slug: "entityculling", optional: None },
     PackMod { slug: "immediatelyfast", optional: None },
+    PackMod { slug: "moreculling", optional: None },
+    PackMod { slug: "badoptimizations", optional: None },
+    PackMod { slug: "c2me-fabric", optional: None },
+    PackMod { slug: "krypton", optional: None },
+    PackMod { slug: "clumps", optional: None },
     PackMod { slug: "iris", optional: Some("shaders") },
     PackMod { slug: "dynamic-fps", optional: Some("dynamic_fps") },
 ];

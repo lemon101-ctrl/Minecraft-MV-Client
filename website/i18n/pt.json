@@ -19,7 +19,7 @@
  "feat.title": "O que torna o MV diferente",
  "feat.sub": "Sem truques de marketing: isto é exatamente o que o MV Client faz hoje.",
  "feat.sodium.t": "Motor de renderização Sodium",
- "feat.sodium.d": "No modo MV o jogo usa o Sodium, o motor de código aberto que substitui o do Minecraft e é conhecido por grandes ganhos de FPS, junto com Lithium, EntityCulling, ImmediatelyFast e FerriteCore.",
+ "feat.sodium.d": "No modo MV o jogo usa o Sodium, o motor de código aberto que substitui o do Minecraft e é conhecido por grandes ganhos de FPS, junto com Lithium, EntityCulling, ImmediatelyFast, FerriteCore, More Culling, BadOptimizations, C2ME, Krypton e Clumps.",
  "feat.versions.t": "Todas as versões",
  "feat.versions.d": "Da versão mais recente até as antigas Alpha e Beta. Cada versão mostra se tem o pacote MV completo, só desempenho ou Vanilla.",
  "feat.java.t": "Java incluso e otimizado",
@@ -91,6 +91,6 @@
  "faq.q6": "É oficial?",
  "faq.a6": "Não. O MV Client é um projeto independente, sem ligação com a Mojang ou a Microsoft.",
  "foot.disclaimer": "NÃO É UM PRODUTO OFICIAL DO MINECRAFT. NÃO APROVADO PELA MOJANG OU MICROSOFT NEM ASSOCIADO A ELAS.",
- "foot.credits": "Mods de desempenho de seus autores: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, Iris, Dynamic FPS e Fabric. Shader packs de seus autores: MakeUp e Complementary.",
+ "foot.credits": "Mods de desempenho de seus autores: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, More Culling, BadOptimizations, C2ME, Krypton, Clumps, Iris, Dynamic FPS e Fabric. Shader packs de seus autores: MakeUp e Complementary.",
  "foot.source": "Código-fonte no GitHub"
 }

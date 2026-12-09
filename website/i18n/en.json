@@ -19,7 +19,7 @@
  "feat.title": "What makes MV different",
  "feat.sub": "No marketing tricks: here is exactly what MV Client does today.",
  "feat.sodium.t": "Sodium rendering engine",
- "feat.sodium.d": "In MV mode the game uses Sodium, the open-source engine that replaces Minecraft's renderer and is known for large FPS gains, plus Lithium, EntityCulling, ImmediatelyFast and FerriteCore.",
+ "feat.sodium.d": "In MV mode the game uses Sodium, the open-source engine that replaces Minecraft's renderer and is known for large FPS gains, plus Lithium, EntityCulling, ImmediatelyFast, FerriteCore, More Culling, BadOptimizations, C2ME, Krypton and Clumps.",
  "feat.versions.t": "Every version",
  "feat.versions.d": "From the latest release back to the old Alpha and Beta. Each version shows whether the full MV pack, performance only, or plain Vanilla is available.",
  "feat.java.t": "Java included and tuned",
@@ -91,6 +91,6 @@
  "faq.q6": "Is it official?",
  "faq.a6": "No. MV Client is an independent project, not affiliated with Mojang or Microsoft.",
  "foot.disclaimer": "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.",
- "foot.credits": "Performance mods by their authors: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, Iris, Dynamic FPS and Fabric. Shader packs by their authors: MakeUp and Complementary.",
+ "foot.credits": "Performance mods by their authors: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, More Culling, BadOptimizations, C2ME, Krypton, Clumps, Iris, Dynamic FPS and Fabric. Shader packs by their authors: MakeUp and Complementary.",
  "foot.source": "Source code on GitHub"
 }

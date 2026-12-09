@@ -43,6 +43,11 @@ public final class Config {
 	/** preset -> pack file name it downloaded */
 	public Map<String, String> shaderFiles = new LinkedHashMap<>();
 
+	/** True once MV has lowered the costly video settings in this game folder. */
+	public boolean videoTuned = false;
+	/** Weak PC mode: the video settings it replaced (null when off). */
+	public Map<String, String> weakPcSaved = null;
+
 	public int benchSeconds = 20;
 	public boolean benchRotate = true;
 	public List<BenchResult> benchmarks = new ArrayList<>();

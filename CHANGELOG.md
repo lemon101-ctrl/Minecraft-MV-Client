@@ -70,6 +70,22 @@ The launcher installs it in MV mode on Minecraft 1.21.11. Other versions will fo
 - Release builds behave like an app: no browser menu or reload shortcuts, and technical
   error details go to the log panel.
 
+### More FPS and the MV look
+
+- **Bigger performance pack:** More Culling, BadOptimizations, C2ME, Krypton and Clumps
+  join Sodium, Lithium, FerriteCore, EntityCulling and ImmediatelyFast (More Culling
+  brings Cloth Config with it).
+- **Tuned video settings:** on the first start of an MV game, the settings that cost the
+  most FPS for the least visible difference are lowered once (render distance 12,
+  simulation distance 8, fast clouds, fewer particles, no entity shadows, no VSync,
+  uncapped frame rate). They can be changed afterwards as usual.
+- **Weak PC mode** on the Performance page of the MV menu: everything at its lightest
+  and shaders off. Switching it off puts the previous settings back.
+- **MV logo** on the title screen, in place of the Minecraft one.
+- Measured on a PC without a graphics card (software rendering, same world, 20-second
+  benchmark): Minecraft with its default settings 8.7 average FPS and 4.7 at the 1% low,
+  MV 10.7 and 7.1. Gains on a real graphics card depend on the PC.
+
 ### Privacy
 
 - No MV servers, no accounts, no analytics, no cookies, no tracking: in the launcher,
@@ -87,6 +103,10 @@ e build automatiche delle release.
 **Fase 2:** mod MV in gioco per Minecraft 1.21.11: menu (Shift destro), HUD stile
 Minecraft con editor, zoom e altre mod, minimappa e waypoint, benchmark con grafico
 FPS, preset shader con un clic, profili per server, pagina Prestazioni. 13 lingue.
+
+**Più FPS e logo MV:** cinque mod di ottimizzazione in più nel pacchetto, impostazioni
+video alleggerite al primo avvio, modalità PC debole nel menu MV (si spegne e torna
+tutto com'era) e logo MV nella schermata del titolo.
 
 **Fase 3:** MV prepara tutto e apre il launcher ufficiale di Minecraft con
 l'installazione "MV Client" già selezionata: si preme Gioca lì, con il proprio

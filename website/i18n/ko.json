@@ -19,7 +19,7 @@
  "feat.title": "MV가 다른 점",
  "feat.sub": "마케팅 과장 없이, MV Client가 지금 하는 일을 그대로 소개합니다.",
  "feat.sodium.t": "Sodium 렌더링 엔진",
- "feat.sodium.d": "MV 모드에서는 Minecraft의 렌더러를 대체하고 큰 FPS 향상으로 알려진 오픈 소스 엔진 Sodium을 사용하며, Lithium, EntityCulling, ImmediatelyFast, FerriteCore도 함께 사용합니다.",
+ "feat.sodium.d": "MV 모드에서는 Minecraft의 렌더러를 대체하고 큰 FPS 향상으로 알려진 오픈 소스 엔진 Sodium을 사용하며, Lithium, EntityCulling, ImmediatelyFast, FerriteCore, More Culling, BadOptimizations, C2ME, Krypton, Clumps도 함께 사용합니다.",
  "feat.versions.t": "모든 버전",
  "feat.versions.d": "최신 릴리스부터 오래된 Alpha와 Beta까지. 각 버전마다 MV 풀 팩, 성능 전용, 바닐라 중 무엇이 가능한지 표시합니다.",
  "feat.java.t": "Java 포함 및 최적화",
@@ -91,6 +91,6 @@
  "faq.q6": "공식 제품인가요?",
  "faq.a6": "아니요. MV Client는 Mojang이나 Microsoft와 관련 없는 독립 프로젝트입니다.",
  "foot.disclaimer": "공식 MINECRAFT 제품이 아닙니다. MOJANG 또는 MICROSOFT의 승인을 받거나 이들과 관련되어 있지 않습니다.",
- "foot.credits": "성능 모드 제작자: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, Iris, Dynamic FPS, Fabric. 셰이더 팩 제작자: MakeUp, Complementary.",
+ "foot.credits": "성능 모드 제작자: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, More Culling, BadOptimizations, C2ME, Krypton, Clumps, Iris, Dynamic FPS, Fabric. 셰이더 팩 제작자: MakeUp, Complementary.",
  "foot.source": "GitHub의 소스 코드"
 }

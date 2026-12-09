@@ -20,7 +20,8 @@ MV Client è un launcher per Minecraft: Java Edition (Windows, macOS, Linux).
 
 - Avvia **qualsiasi versione** del gioco, dalle più vecchie all'ultima.
 - Dove è supportato aggiunge da solo un **pacchetto prestazioni** (Sodium, Lithium,
-  FerriteCore, EntityCulling, ImmediatelyFast, Dynamic FPS) e gli **shader con Iris**.
+  FerriteCore, EntityCulling, ImmediatelyFast, More Culling, BadOptimizations, C2ME,
+  Krypton, Clumps, Dynamic FPS) e gli **shader con Iris**.
 - Scarica da solo la **Java giusta** e sceglie la memoria in base al tuo PC.
 - **Si gioca col tuo account Microsoft** tramite il launcher ufficiale: MV prepara tutto
   e lo apre con l'installazione "MV Client" già selezionata, tu premi Gioca.
@@ -37,7 +38,8 @@ Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 MV Client is a launcher for Minecraft: Java Edition on Windows, macOS and Linux.
 It plays every game version, and on versions where the mods exist it installs a
 performance pack from Modrinth (Sodium, Lithium, FerriteCore, EntityCulling,
-ImmediatelyFast, Dynamic FPS) plus Iris for shaders. It downloads the right Java
+ImmediatelyFast, More Culling, BadOptimizations, C2ME, Krypton, Clumps, Dynamic FPS)
+plus Iris for shaders. It downloads the right Java
 runtime, picks memory settings for your PC, and hands the start-up to the official
 Minecraft Launcher (with an "MV Client" installation already selected), so players sign
 in with their own Microsoft account there.
@@ -102,8 +104,9 @@ static page with no analytics, no cookies and no external fonts or scripts.
 ## Credits
 
 Performance and shader mods are made by their own authors and downloaded from
-Modrinth: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, Iris,
-Dynamic FPS, Fabric API, and the Fabric loader. Shader presets download packs by
+Modrinth: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, More Culling
+(with Cloth Config), BadOptimizations, C2ME, Krypton, Clumps, Iris, Dynamic FPS,
+Fabric API, and the Fabric loader. Shader presets download packs by
 their own authors: MakeUp Ultra Fast, Complementary Reimagined and Complementary Unbound.
 
 ## Disclaimer

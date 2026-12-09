@@ -19,7 +19,7 @@
  "feat.title": "MVが違う理由",
  "feat.sub": "マーケティングの誇張はなし。MV Clientが今できることをそのままお伝えします。",
  "feat.sodium.t": "Sodium描画エンジン",
- "feat.sodium.d": "MVモードでは、Minecraftの描画エンジンを置き換え、大きなFPS向上で知られるオープンソースのSodiumを使用。Lithium、EntityCulling、ImmediatelyFast、FerriteCoreも組み合わせます。",
+ "feat.sodium.d": "MVモードでは、Minecraftの描画エンジンを置き換え、大きなFPS向上で知られるオープンソースのSodiumを使用。Lithium、EntityCulling、ImmediatelyFast、FerriteCore、More Culling、BadOptimizations、C2ME、Krypton、Clumpsも組み合わせます。",
  "feat.versions.t": "すべてのバージョン",
  "feat.versions.d": "最新リリースから旧Alpha・Betaまで。各バージョンでMVフルパック、パフォーマンスのみ、バニラのどれが使えるかを表示します。",
  "feat.java.t": "Java同梱・最適化済み",
@@ -91,6 +91,6 @@
  "faq.q6": "公式のものですか？",
  "faq.a6": "いいえ。MV ClientはMojangやMicrosoftとは関係のない独立したプロジェクトです。",
  "foot.disclaimer": "MINECRAFT公式製品ではありません。MOJANGおよびMICROSOFTによる承認や関係はありません。",
- "foot.credits": "パフォーマンス Mod の作者：Sodium、Lithium、FerriteCore、EntityCulling、ImmediatelyFast、Iris、Dynamic FPS、Fabric。シェーダーパックの作者：MakeUp、Complementary。",
+ "foot.credits": "パフォーマンス Mod の作者：Sodium、Lithium、FerriteCore、EntityCulling、ImmediatelyFast、More Culling、BadOptimizations、C2ME、Krypton、Clumps、Iris、Dynamic FPS、Fabric。シェーダーパックの作者：MakeUp、Complementary。",
  "foot.source": "GitHubのソースコード"
 }

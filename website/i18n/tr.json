@@ -19,7 +19,7 @@
  "feat.title": "MV'yi farklı kılan ne",
  "feat.sub": "Pazarlama hilesi yok: MV Client'ın bugün yaptıkları tam olarak bunlar.",
  "feat.sodium.t": "Sodium görüntü motoru",
- "feat.sodium.d": "MV modunda oyun, Minecraft'ın görüntü motorunun yerine geçen ve büyük FPS artışlarıyla bilinen açık kaynak Sodium'u; ayrıca Lithium, EntityCulling, ImmediatelyFast ve FerriteCore'u kullanır.",
+ "feat.sodium.d": "MV modunda oyun, Minecraft'ın görüntü motorunun yerine geçen ve büyük FPS artışlarıyla bilinen açık kaynak Sodium'u; ayrıca Lithium, EntityCulling, ImmediatelyFast, FerriteCore, More Culling, BadOptimizations, C2ME, Krypton ve Clumps'u kullanır.",
  "feat.versions.t": "Her sürüm",
  "feat.versions.d": "En yeni sürümden eski Alpha ve Beta'lara kadar. Her sürümde tam MV paketi, yalnızca performans ya da Vanilla olduğu gösterilir.",
  "feat.java.t": "Java dahil ve ayarlı",
@@ -91,6 +91,6 @@
  "faq.q6": "Resmi mi?",
  "faq.a6": "Hayır. MV Client, Mojang veya Microsoft ile ilişkisi olmayan bağımsız bir projedir.",
  "foot.disclaimer": "RESMİ BİR MINECRAFT ÜRÜNÜ DEĞİLDİR. MOJANG VEYA MICROSOFT TARAFINDAN ONAYLANMAMIŞTIR VE ONLARLA İLİŞKİLİ DEĞİLDİR.",
- "foot.credits": "Performans modları yazarlarına aittir: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, Iris, Dynamic FPS ve Fabric. Shader paketleri yazarlarına aittir: MakeUp ve Complementary.",
+ "foot.credits": "Performans modları yazarlarına aittir: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, More Culling, BadOptimizations, C2ME, Krypton, Clumps, Iris, Dynamic FPS ve Fabric. Shader paketleri yazarlarına aittir: MakeUp ve Complementary.",
  "foot.source": "Kaynak kodu GitHub'da"
 }

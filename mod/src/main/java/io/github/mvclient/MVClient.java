@@ -3,11 +3,13 @@ package io.github.mvclient;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.mvclient.feature.Notify;
 import io.github.mvclient.feature.Profiles;
+import io.github.mvclient.feature.VideoPresets;
 import io.github.mvclient.feature.Waypoints;
 import io.github.mvclient.feature.Zoom;
 import io.github.mvclient.hud.Hud;
 import io.github.mvclient.ui.MenuScreen;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -39,6 +41,7 @@ public final class MVClient implements ClientModInitializer {
 
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("mvclient", "hud"), Hud::render);
 
+		ClientLifecycleEvents.CLIENT_STARTED.register(VideoPresets::tuneOnce);
 		ClientTickEvents.END_CLIENT_TICK.register(MVClient::tick);
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> mc.execute(() -> Profiles.onJoin(mc)));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> mc.execute(Profiles::onLeave));
