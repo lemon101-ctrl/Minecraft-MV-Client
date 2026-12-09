@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mvclient",
+  "version": "${version}",
+  "name": "MV Client",
+  "description": "MV Client in-game: HUD, mod menu, shader presets, benchmark, minimap and server profiles.",
+  "authors": ["MV Client"],
+  "contact": { "sources": "https://github.com/lemon101-ctrl/Minecraft-MV-Client" },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/mvclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["io.github.mvclient.MVClient"] },
+  "mixins": ["mvclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~${minecraft}",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": { "iris": "*", "sodium": "*" }
+}
