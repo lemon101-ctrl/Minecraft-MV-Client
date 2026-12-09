@@ -246,9 +246,10 @@ enum MvMod {
 }
 
 /// Finds the MV mod build for `game`. `Ok(None)` means there is no MV mod for that version yet.
-/// For development, `MV_MOD_JAR=/path/to/mod.jar` installs a local build instead.
+/// In development builds, `MV_MOD_JAR=/path/to/mod.jar` installs a local build instead.
 async fn mv_mod(game: &str, mods_dir: &Path) -> Result<Option<MvMod>> {
-    if let Ok(local) = std::env::var("MV_MOD_JAR") {
+    // Development builds only: installed releases always use the published mod.
+    if let Some(local) = std::env::var("MV_MOD_JAR").ok().filter(|_| cfg!(debug_assertions)) {
         let src = Path::new(&local);
         let name = crate::paths::sanitize(&src.file_name().unwrap_or_default().to_string_lossy());
         std::fs::create_dir_all(mods_dir)?;

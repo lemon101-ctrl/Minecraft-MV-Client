@@ -96,8 +96,26 @@ function errorText(e: unknown): string {
   const raw = String((e as Error)?.message ?? e);
   const code = raw.split(":")[0].trim();
   if (LOCALES.en[`err.${code}`]) return t(`err.${code}`);
+  // Technical details go to the log panel, not in front of the player.
+  log(`[error] ${raw}`);
   if (/error sending request|dns|connect/i.test(raw)) return t("err.offline");
-  return `${t("err.generic")}: ${raw}`;
+  return t("err.generic");
+}
+
+// In the installed app the window should feel like an app, not a web page:
+// no browser right-click menu, no reload, print or find shortcuts.
+if (!import.meta.env.DEV) {
+  document.addEventListener("contextmenu", (e) => {
+    const el = e.target as HTMLElement;
+    if (!el.closest("input, textarea, [contenteditable='true']")) e.preventDefault();
+  });
+  document.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (k === "f5" || k === "f7" || (ctrl && ["r", "p", "f", "g", "u", "j"].includes(k)) || (ctrl && e.shiftKey && ["i", "c"].includes(k))) {
+      e.preventDefault();
+    }
+  });
 }
 
 // ----------------------------------------------------------------- navigation
