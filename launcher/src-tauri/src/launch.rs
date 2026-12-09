@@ -145,7 +145,8 @@ pub async fn prepare(
             "dynamic_fps" => s.dynamic_fps,
             _ => true,
         };
-        let plan = mods::plan(version, &mods_dir, &enabled).await?;
+        let disabled = mods::disabled_in_game(&game_dir);
+        let plan = mods::plan(version, &mods_dir, &enabled, &disabled).await?;
         net::download_all(plan.downloads, stage(&report, "mods")).await?;
         mods::cleanup(&mods_dir, &plan.keep)?;
         skipped_mods = plan.skipped;

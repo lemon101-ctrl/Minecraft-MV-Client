@@ -94,5 +94,6 @@
  "game.exit": "Jeu fermé",
  "game.crash": "Le jeu s'est fermé avec une erreur (code {c}). Ouvrez le journal pour les détails.",
  "game.started": "Jeu lancé ! Amusez-vous bien.",
- "mods.skipped": "Pas encore disponibles pour cette version : {list}"
+ "mods.skipped": "Pas encore disponibles pour cette version : {list}",
+ "mod.mv-client": "HUD en jeu, menu MV (Maj droite), minicarte, benchmark, shaders en un clic et profils par serveur. Pour l'instant sur Minecraft 1.21.11."
 }

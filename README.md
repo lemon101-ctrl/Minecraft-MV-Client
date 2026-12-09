@@ -25,8 +25,11 @@ MV Client è un launcher per Minecraft: Java Edition (Windows, macOS, Linux).
 - Accesso con **account Microsoft**: multiplayer e server funzionano come col launcher ufficiale.
 - **Nessun dato raccolto**: non esiste un server MV, niente statistiche o cookie.
 
-In arrivo (fase 2): mod in-game con HUD in stile Minecraft, menu mod, preset shader,
-benchmark con grafico FPS, minimappa con waypoint, profili per server.
+- **Mod MV in gioco** (per ora su Minecraft 1.21.11): menu con Shift destro, HUD in stile
+  Minecraft da spostare, zoom, minimappa con waypoint, benchmark con grafico FPS,
+  preset shader con un clic, profili per server.
+
+Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 ## 🇬🇧 What it is
 
@@ -37,16 +40,20 @@ ImmediatelyFast, Dynamic FPS) plus Iris for shaders. It downloads the right Java
 runtime, picks memory settings for your PC, and signs in with your Microsoft account.
 It has no servers and collects no data.
 
+On Minecraft 1.21.11 MV mode also installs the **MV in-game mod**: Right Shift menu,
+movable Minecraft-style HUD, zoom, minimap with waypoints, benchmark with FPS graph,
+one-click shader presets and per-server profiles. See [CHANGELOG.md](CHANGELOG.md).
+
 ## Repository layout
 
 | Folder | What's inside |
 | --- | --- |
 | `launcher/` | The launcher: Tauri 2 (Rust) + TypeScript, 13 languages with RTL |
 | `website/` | The GitHub Pages site (static, self-hosted fonts, no third-party requests) |
-| `mod/` | The in-game Fabric mod (phase 2) |
+| `mod/` | The in-game Fabric mod for Minecraft 1.21.11 ([details](mod/README.md)) |
 | `branding/` | Logo files |
 | `docs/` | Setup guides: [Microsoft sign-in](docs/microsoft-login.md), [auto-update](docs/auto-update.md) |
-| `.github/workflows/` | Website deploy and launcher builds for all three systems |
+| `.github/workflows/` | Website deploy, launcher builds for all three systems, mod build |
 
 ## Building the launcher
 
@@ -65,19 +72,35 @@ Optional: `MV_AZURE_CLIENT_ID=<uuid>` enables Microsoft sign-in
 `MV_CLIENT_HOME=<folder>` changes where game files are stored.
 
 Releases for all systems are built by GitHub Actions when a `v*` tag is pushed.
+The release also contains the mod jar and `mv-mod.json`, the list the launcher
+reads to install the mod. Release notes come from the matching section of
+[CHANGELOG.md](CHANGELOG.md).
+
+## Building the mod
+
+Requirements: JDK 25 (Gradle and Fabric Loom need it; the mod itself targets Java 21).
+
+```sh
+cd mod
+./gradlew build        # jar in mod/build/libs/
+```
+
+To try a local build with the launcher: `MV_MOD_JAR=/path/to/the.jar npm run tauri dev`.
 
 ## Privacy
 
 MV Client has no backend. The launcher only talks to the services it needs:
 Microsoft/Xbox/Mojang (sign-in and game files), Modrinth and Fabric (performance pack),
-GitHub (updates). Your sign-in token stays in your system keychain. The website is a
+GitHub (updates and the MV mod). The mod itself only contacts Modrinth, and only
+when you pick a shader preset. Your sign-in token stays in your system keychain. The website is a
 static page with no analytics, no cookies and no external fonts or scripts.
 
 ## Credits
 
 Performance and shader mods are made by their own authors and downloaded from
 Modrinth: Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast, Iris,
-Dynamic FPS, Fabric API, and the Fabric loader.
+Dynamic FPS, Fabric API, and the Fabric loader. Shader presets download packs by
+their own authors: MakeUp Ultra Fast, Complementary Reimagined and Complementary Unbound.
 
 ## Disclaimer
 

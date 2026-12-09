@@ -145,11 +145,32 @@ pub struct ModPlan {
     pub skipped: Vec<String>,
 }
 
+/// Mods the player switched off from the in-game MV menu (Performance page).
+/// The game writes `config/mvclient-launcher.json` in the instance folder: `{"disabled": ["dynamic-fps"]}`.
+pub fn disabled_in_game(game_dir: &Path) -> HashSet<String> {
+    #[derive(Deserialize)]
+    struct File {
+        #[serde(default)]
+        disabled: Vec<String>,
+    }
+    std::fs::read_to_string(game_dir.join("config").join("mvclient-launcher.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str::<File>(&s).ok())
+        .map(|f| f.disabled.into_iter().filter(|s| s != "fabric-api").collect())
+        .unwrap_or_default()
+}
+
 /// Works out which mod jars the instance needs for `game`, including required dependencies.
-pub async fn plan(game: &str, mods_dir: &Path, enabled: &(dyn Fn(&str) -> bool + Send + Sync)) -> Result<ModPlan> {
+pub async fn plan(
+    game: &str,
+    mods_dir: &Path,
+    enabled: &(dyn Fn(&str) -> bool + Send + Sync),
+    disabled: &HashSet<String>,
+) -> Result<ModPlan> {
     let mut queue: Vec<String> = PACK
         .iter()
         .filter(|m| m.optional.map(|key| enabled(key)).unwrap_or(true))
+        .filter(|m| !disabled.contains(m.slug))
         .map(|m| m.slug.to_string())
         .collect();
     let mut seen_projects = HashSet::new();
@@ -180,7 +201,78 @@ pub async fn plan(game: &str, mods_dir: &Path, enabled: &(dyn Fn(&str) -> bool +
         );
         plan.keep.push(name);
     }
+    match mv_mod(game, mods_dir).await {
+        Ok(Some(MvMod::Download(d, name))) => {
+            plan.downloads.push(d);
+            plan.keep.push(name);
+        }
+        Ok(Some(MvMod::Local(name))) => plan.keep.push(name),
+        Ok(None) => {}
+        Err(e) => {
+            eprintln!("MV mod not available: {e:#}");
+            // Offline or GitHub unreachable: keep the copy installed last time, if there is one.
+            match installed_mv_mod(mods_dir, game) {
+                Some(name) => plan.keep.push(name),
+                None => plan.skipped.push("MV Client mod".into()),
+            }
+        }
+    }
     Ok(plan)
+}
+
+// ------------------------------------------------------------------ MV mod
+
+/// The in-game MV mod (HUD, menu, minimap...) is published with each release of this repository.
+const MV_MOD_MANIFEST: &str =
+    "https://github.com/lemon101-ctrl/Minecraft-MV-Client/releases/latest/download/mv-mod.json";
+
+#[derive(Deserialize)]
+struct MvModManifest {
+    mods: Vec<MvModEntry>,
+}
+
+#[derive(Deserialize)]
+struct MvModEntry {
+    game: String,
+    file: String,
+    url: String,
+    sha1: String,
+    size: u64,
+}
+
+enum MvMod {
+    Download(Download, String),
+    Local(String),
+}
+
+/// Finds the MV mod build for `game`. `Ok(None)` means there is no MV mod for that version yet.
+/// For development, `MV_MOD_JAR=/path/to/mod.jar` installs a local build instead.
+async fn mv_mod(game: &str, mods_dir: &Path) -> Result<Option<MvMod>> {
+    if let Ok(local) = std::env::var("MV_MOD_JAR") {
+        let src = Path::new(&local);
+        let name = crate::paths::sanitize(&src.file_name().unwrap_or_default().to_string_lossy());
+        std::fs::create_dir_all(mods_dir)?;
+        std::fs::copy(src, mods_dir.join(&name))?;
+        return Ok(Some(MvMod::Local(name)));
+    }
+    let manifest: MvModManifest = net::get_json(MV_MOD_MANIFEST).await?;
+    let Some(entry) = manifest.mods.into_iter().find(|m| m.game == game) else { return Ok(None) };
+    if !entry.url.starts_with("https://github.com/lemon101-ctrl/Minecraft-MV-Client/") {
+        return Err(anyhow!("unexpected MV mod URL"));
+    }
+    let name = crate::paths::sanitize(&entry.file);
+    let d = Download::new(&entry.url, mods_dir.join(&name)).sha1(Some(entry.sha1)).size(Some(entry.size));
+    Ok(Some(MvMod::Download(d, name)))
+}
+
+/// The MV mod jar for `game` already in the mods folder, if any.
+fn installed_mv_mod(mods_dir: &Path, game: &str) -> Option<String> {
+    std::fs::read_dir(mods_dir)
+        .ok()?
+        .filter_map(|e| e.ok())
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .filter(|n| n.starts_with("mv-client-mod-") && n.ends_with(".jar"))
+        .find(|n| n.trim_end_matches(".jar").ends_with(game))
 }
 
 /// Removes jars MV installed earlier that are no longer part of the pack.
@@ -198,4 +290,27 @@ pub fn cleanup(mods_dir: &Path, keep: &[String]) -> Result<()> {
     std::fs::create_dir_all(mods_dir)?;
     std::fs::write(record, serde_json::to_string_pretty(&Installed { files: keep.to_vec() })?)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_mods_disabled_in_game() {
+        let dir = std::env::temp_dir().join(format!("mv-disabled-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("config")).unwrap();
+        assert!(disabled_in_game(&dir).is_empty(), "no file: nothing disabled");
+        std::fs::write(
+            dir.join("config").join("mvclient-launcher.json"),
+            r#"{"disabled":["dynamic-fps","fabric-api"]}"#,
+        )
+        .unwrap();
+        let d = disabled_in_game(&dir);
+        assert!(d.contains("dynamic-fps"));
+        assert!(!d.contains("fabric-api"), "Fabric API is never switched off");
+        std::fs::write(dir.join("config").join("mvclient-launcher.json"), "not json").unwrap();
+        assert!(disabled_in_game(&dir).is_empty(), "broken file: nothing disabled");
+        std::fs::remove_dir_all(dir).ok();
+    }
 }

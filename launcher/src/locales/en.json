@@ -94,5 +94,6 @@
  "game.exit": "Game closed",
  "game.crash": "The game closed with an error (code {c}). Open the log for details.",
  "game.started": "Game started! Have fun.",
- "mods.skipped": "Not available yet for this version: {list}"
+ "mods.skipped": "Not available yet for this version: {list}",
+ "mod.mv-client": "In-game HUD, MV menu (Right Shift), minimap, benchmark, shader presets and server profiles. For Minecraft 1.21.11 for now."
 }

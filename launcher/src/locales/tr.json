@@ -94,5 +94,6 @@
  "game.exit": "Oyun kapandı",
  "game.crash": "Oyun bir hatayla kapandı (kod {c}). Ayrıntılar için günlüğü aç.",
  "game.started": "Oyun başladı! İyi eğlenceler.",
- "mods.skipped": "Bu sürüm için henüz mevcut değil: {list}"
+ "mods.skipped": "Bu sürüm için henüz mevcut değil: {list}",
+ "mod.mv-client": "Oyun içi HUD, MV menüsü (sağ Shift), mini harita, benchmark, tek tıkla gölgelendiriciler ve sunucu profilleri. Şimdilik Minecraft 1.21.11 için."
 }

@@ -94,5 +94,6 @@
  "game.exit": "游戏已关闭",
  "game.crash": "游戏异常退出（代码 {c}）。请打开日志查看详情。",
  "game.started": "游戏已启动！玩得开心。",
- "mods.skipped": "此版本暂不可用：{list}"
+ "mods.skipped": "此版本暂不可用：{list}",
+ "mod.mv-client": "游戏内 HUD、MV 菜单（右 Shift）、小地图、性能测试、一键光影和服务器配置方案。目前支持 Minecraft 1.21.11。"
 }

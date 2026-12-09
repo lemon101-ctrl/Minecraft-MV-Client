@@ -293,6 +293,7 @@ function log(line: string) {
 
 // ----------------------------------------------------------------- performance view
 const MODS: { slug: string; name: string; color: string; optional?: keyof Settings }[] = [
+  { slug: "mv-client", name: "MV Client mod", color: "#a98bff" },
   { slug: "sodium", name: "Sodium", color: "#3ee6a0" },
   { slug: "lithium", name: "Lithium", color: "#9cf7cf" },
   { slug: "ferrite-core", name: "FerriteCore", color: "#ffcf5a" },

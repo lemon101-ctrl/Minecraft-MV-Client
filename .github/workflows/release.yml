@@ -1,6 +1,7 @@
 name: Launcher release
 
-# Builds the launcher for Windows, macOS (Apple Silicon + Intel) and Linux.
+# Builds the launcher for Windows, macOS (Apple Silicon + Intel) and Linux,
+# and the in-game MV mod (mod/) that the launcher installs in MV mode.
 # - Push a tag like v0.1.0 to publish a GitHub Release with the installers.
 # - Run it by hand (Actions tab -> "Launcher release" -> Run workflow) to only
 #   build and download the files from the run page.
@@ -134,9 +135,44 @@ jobs:
           name: ${{ matrix.name }}
           path: out/*
 
+  mod:
+    name: In-game mod
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        working-directory: mod
+        run: ./gradlew --no-daemon build
+
+      - name: Collect the jar
+        run: |
+          set -e
+          mkdir -p out
+          GAME=$(grep '^minecraft_version=' mod/gradle.properties | cut -d= -f2)
+          JAR=$(ls mod/build/libs/*.jar | grep -v -- '-sources' | head -n1)
+          # GitHub changes "+" in release file names, so use "-" (mv-client-mod-0.1.0-1.21.11.jar).
+          FILE=$(basename "$JAR" | tr '+' '-')
+          cp "$JAR" "out/$FILE"
+          # Read by the publish job to write mv-mod.json (the list the launcher downloads from).
+          echo "$GAME $FILE $(sha1sum "$JAR" | cut -d' ' -f1) $(stat -c %s "$JAR")" > out/mvmod-info.txt
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mod
+          path: out/*
+
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [build, mod]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -171,6 +207,33 @@ jobs:
           JS
           rm -f dist/updater-*.txt
 
+      - name: Write mv-mod.json (the launcher installs the MV mod from it)
+        run: |
+          node - <<'JS'
+          const fs = require("fs");
+          const repo = process.env.GITHUB_REPOSITORY;
+          const tag = process.env.GITHUB_REF_NAME;
+          const mods = fs.readdirSync("dist").filter(f => f.startsWith("mvmod-info")).map(f => {
+            const [game, file, sha1, size] = fs.readFileSync("dist/" + f, "utf8").trim().split(" ");
+            return { game, file, url: `https://github.com/${repo}/releases/download/${tag}/${file}`, sha1, size: Number(size) };
+          });
+          fs.writeFileSync("dist/mv-mod.json", JSON.stringify({ mods }, null, 2));
+          console.log(mods);
+          JS
+          rm -f dist/mvmod-info*.txt
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '
+            /^## / { if (found) exit; if (index($0, "[" v "]")) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "Download MV Client from the website or pick your file below." > notes.md
+          fi
+          printf '\n---\nNot an official Minecraft product. Not approved by or associated with Mojang or Microsoft.\n' >> notes.md
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -178,4 +241,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "MV Client $GITHUB_REF_NAME" \
-            --notes "Download MV Client from the website or pick your file below. Not an official Minecraft product."
+            --notes-file notes.md
