@@ -94,6 +94,7 @@
  "update.available": "Доступен MV Client {v}",
  "update.install": "Обновить и перезапустить",
  "update.installing": "Обновление…",
+ "update.done": "Обновлено до MV Client {v}",
  "console.show": "Показать лог",
  "console.hide": "Скрыть лог",
  "game.exit": "Игра закрыта",

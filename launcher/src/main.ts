@@ -481,6 +481,13 @@ async function checkUpdates() {
   }
 }
 
+/** After an automatic update, say so once: the player sees that it worked. */
+function showUpdated() {
+  const last = localStorage.getItem("mv.lastVersion");
+  if (last && last !== info.version) toast(t("update.done", { v: info.version }));
+  localStorage.setItem("mv.lastVersion", info.version);
+}
+
 // ----------------------------------------------------------------- boot
 async function boot() {
   drawMark();
@@ -548,6 +555,7 @@ async function boot() {
   syncMode();
   rerender();
   await Promise.all([loadAccounts(), loadVersions()]);
+  showUpdated();
   checkUpdates();
   if (location.hash.length > 1) navigate(location.hash.slice(1));
 }

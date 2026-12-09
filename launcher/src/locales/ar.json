@@ -94,6 +94,7 @@
  "update.available": "يتوفر MV Client {v}",
  "update.install": "تحديث وإعادة التشغيل",
  "update.installing": "جارٍ التحديث…",
+ "update.done": "تم التحديث إلى MV Client {v}",
  "console.show": "إظهار السجل",
  "console.hide": "إخفاء السجل",
  "game.exit": "أُغلقت اللعبة",

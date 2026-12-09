@@ -4,6 +4,18 @@ All notable changes to MV Client. Versions follow the launcher version
 (`launcher/src-tauri/tauri.conf.json`). The section of a version is used as the
 text of its GitHub Release.
 
+## [0.1.1] - 2026-12-09
+
+The first automatic update.
+
+- After an automatic update the launcher says once which version it updated to.
+- The MV mod moves to 0.1.1 with it: the launcher installs the new mod by itself
+  at the next Play, and the MV menu shows the new version.
+
+**In italiano:** il primo aggiornamento automatico. Dopo l'aggiornamento il launcher
+mostra una volta a quale versione è passato, e al Gioca successivo installa da solo la
+mod MV 0.1.1 (la versione si vede nel menu MV).
+
 ## [0.1.0] - 2026-12-09
 
 First release. It contains the three development phases.

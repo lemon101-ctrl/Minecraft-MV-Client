@@ -94,6 +94,7 @@
  "update.available": "MV Client {v} が利用可能です",
  "update.install": "更新して再起動",
  "update.installing": "更新中…",
+ "update.done": "MV Client {v} に更新しました",
  "console.show": "ログを表示",
  "console.hide": "ログを隠す",
  "game.exit": "ゲームが終了しました",

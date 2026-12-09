@@ -94,6 +94,7 @@
  "update.available": "MV Client {v} 已发布",
  "update.install": "更新并重启",
  "update.installing": "正在更新…",
+ "update.done": "已更新到 MV Client {v}",
  "console.show": "显示日志",
  "console.hide": "隐藏日志",
  "game.exit": "游戏已关闭",

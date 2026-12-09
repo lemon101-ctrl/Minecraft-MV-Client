@@ -94,6 +94,7 @@
  "update.available": "MV Client {v} mevcut",
  "update.install": "Güncelle ve yeniden başlat",
  "update.installing": "Güncelleniyor…",
+ "update.done": "MV Client {v} sürümüne güncellendi",
  "console.show": "Günlüğü göster",
  "console.hide": "Günlüğü gizle",
  "game.exit": "Oyun kapandı",
